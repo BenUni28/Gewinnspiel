@@ -110,17 +110,6 @@
     "is_real": 1
   },
   {
-    "title": "AIDA Monatsgewinnspiel November 2026: AIDA Kreuzfahrtgutschein gewinnen",
-    "cat": "reise",
-    "value_eur": 1500,
-    "deadline": "2026-11-30",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "AIDA Cruises",
-    "description": "Monatlich einen AIDA Kreuzfahrtgutschein gewinnen. Newsletter abonnieren und Gewinnspielfrage beantworten – kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.aida.de/kreuzfahrt/monatsgewinnspiel.40935.html",
-    "is_real": 1
-  },
-  {
     "title": "trendtours Monatsgewinnspiel November 2026: Reise nach Südengland für 2 gewinnen",
     "cat": "reise",
     "value_eur": 1500,
@@ -129,17 +118,6 @@
     "sponsor": "trendtours Touristik GmbH",
     "description": "Newsletter anmelden und Formular ausfüllen – monatlich eine Reise für 2 Personen gewinnen. Aktueller Preis (Nov. 2026): Premium-Bahnreise nach Südengland. Kostenlose Teilnahme, kein Kauf erforderlich.",
     "url": "https://www.trendtours.de/gewinnspiel",
-    "is_real": 1
-  },
-  {
-    "title": "urlaubspiraten: Winterreise nach Wahl für 2 Personen (4.000 €) gewinnen",
-    "cat": "reise",
-    "value_eur": 4000,
-    "deadline": "2027-03-31",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "urlaubspiraten.de (HolidayPirates GmbH)",
-    "description": "Kostenlos teilnehmen und eine Winterreise nach Wahl für 2 Personen im Wert von 4.000 € inkl. Flug und Hotel gewinnen. Buchung bis 23.09.2027, Reiseantritt bis 31.03.2028.",
-    "url": "https://www.urlaubspiraten.de/pauschalreisen/gewinne-deine-winter-traumreise",
     "is_real": 1
   },
   {
@@ -160,7 +138,7 @@
     "deadline": "2026-12-24",
     "draw_date": "täglich ab 01.12.2026",
     "sponsor": "t-online (Telekom Deutschland GmbH)",
-    "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und Preise gewinnen. Kostenlose Teilnahme auf t-online.de, kein Kauf oder Telekom-Vertrag erforderlich.",
+    "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und Preise gewinnen. Hauptgewinn: Traumreise auf die Malediven. Kostenlose Teilnahme auf t-online.de, kein Kauf oder Telekom-Vertrag erforderlich.",
     "url": "https://www.t-online.de/adventskalender/",
     "is_real": 1
   },
@@ -253,28 +231,6 @@
     "is_real": 1
   },
   {
-    "title": "Rossmann Centaur Rätsel November 2026: 7 Nächte Weissenhäuser Strand gewinnen",
-    "cat": "reise",
-    "value_eur": null,
-    "deadline": "2026-11-30",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "ROSSMANN GmbH / Centaur Kundenmagazin",
-    "description": "Rätsel im gratis Centaur Magazin lösen und 7 Nächte im Weissenhäuser Strand (Ostsee) für bis zu 5 Personen inkl. Frühstück und Badeparadies gewinnen.",
-    "url": "https://www.rossmann.de/cms/gewinnspiele/centaur-raetsel-202611.html",
-    "is_real": 1
-  },
-  {
-    "title": "Lecker.de Adventsgewinnspiel: Räder Lichthaus-Set & 6 Flaschen Freixenet gewinnen",
-    "cat": "lebensmittel",
-    "value_eur": 135,
-    "deadline": "2026-11-30",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "Lecker Redaktion / Freixenet",
-    "description": "Formular ausfüllen und 2× Räder Lichthaus-Set + 6 Flaschen Freixenet Carta Medium Dry gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.lecker.de/gewinnspiele/genussvoll-prickelnder-advent-mit-freixenet",
-    "is_real": 1
-  },
-  {
     "title": "nextpit Adventskalender 2026: Täglich Tech-Preise über 14.000 € Gesamtwert gewinnen",
     "cat": "handy",
     "value_eur": 14000,
@@ -352,17 +308,6 @@
     "is_real": 1
   },
   {
-    "title": "PC-WELT Black Friday 2026: Limitierte ZOTAC GAMING GeForce RTX 5080 gewinnen",
-    "cat": "handy",
-    "value_eur": 2500,
-    "deadline": "2026-11-30",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "PC-WELT / ZOTAC",
-    "description": "Beim PC-WELT Black-Friday-Gewinnspiel eine limitierte ZOTAC Gaming GeForce RTX 5080 (weltweit nur 2.000 Stück, Wert ca. 2.500 €) gewinnen. Kostenlose Teilnahme per Online-Formular, Teilnahmeschluss 30.11.2026.",
-    "url": "https://www.pcwelt.de/?p=3281698",
-    "is_real": 1
-  },
-  {
     "title": "inside-digital Online Adventskalender 2026: Täglich Tech-Preise gewinnen",
     "cat": "handy",
     "value_eur": null,
@@ -415,6 +360,39 @@
     "sponsor": "Bergzeit GmbH",
     "description": "Formular ausfüllen und 1 von 2 La Sportiva Lumina 200 Daunenjacken (Wert je ~500 €) gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
     "url": "https://www.bergzeit.de/magazin/la-sportiva-lumina-jacke-bergzeit-glueckspilz/",
+    "is_real": 1
+  },
+  {
+    "title": "CosmosDirekt Adventskalender 2026: Täglich Preise inkl. Reisegutschein gewinnen",
+    "cat": "gutschein",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "CosmosDirekt AG (Generali)",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und 24 Preise gewinnen – u.a. ein Reisegutschein. Kostenlose Teilnahme per E-Mail-Einwilligung, kein Versicherungsabschluss erforderlich.",
+    "url": "https://www.cosmosdirekt.de/adventskalender/",
+    "is_real": 1
+  },
+  {
+    "title": "teltarif.de Adventskalender 2026: Über 90 Technik-Tagespreise + 2 Hauptgewinne",
+    "cat": "handy",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026, Hauptpreise am 29.12.2026",
+    "sponsor": "teltarif.de (Nacamar GmbH)",
+    "description": "Täglich ab 1. Dezember Gewinnspielfrage beantworten und Technik-Tagespreise gewinnen – über 90 Preise. Newsletter-Abo für teltarif.de genügt. Hauptgewinn u.a. Sonos Entertainment Set. Kein Kauf erforderlich.",
+    "url": "https://www.teltarif.de/adventskalender/",
+    "is_real": 1
+  },
+  {
+    "title": "Qatar Airways: Flüge + 5 Nächte Malediven für 2 Personen gewinnen",
+    "cat": "reise",
+    "value_eur": null,
+    "deadline": "2026-12-31",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "Qatar Airways",
+    "description": "Qatar Airways Newsletter abonnieren und Hin- und Rückflüge plus 5 Nächte Malediven für 2 Personen gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich – nur für neue Newsletter-Abonnenten.",
+    "url": "https://www.qatarairways.com/de-de/offers/subscribe-and-win-somaldives.html",
     "is_real": 1
   }
 ]
