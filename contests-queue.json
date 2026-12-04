@@ -394,5 +394,60 @@
     "description": "Qatar Airways Newsletter abonnieren und Hin- und Rückflüge plus 5 Nächte Malediven für 2 Personen gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich – nur für neue Newsletter-Abonnenten.",
     "url": "https://www.qatarairways.com/de-de/offers/subscribe-and-win-somaldives.html",
     "is_real": 1
+  },
+  {
+    "title": "Auto Zeitung Adventskalender 2026: Täglich Preise von Disney, Tchibo & Teufel gewinnen",
+    "cat": "gutschein",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "Auto Zeitung (Verlagsgruppe Milchstraße)",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und exklusive Preise von Disney, Tchibo und Teufel gewinnen. E-Mail-Adresse eintragen – kostenlose Teilnahme, kein Kauf erforderlich.",
+    "url": "https://www.autozeitung.de/der-grosse-autozeitung-adventskalender-2026-301245.html",
+    "is_real": 1
+  },
+  {
+    "title": "TV Movie Adventskalender 2026: 24 Türchen, bis zu einmal pro Stunde teilnehmen",
+    "cat": "gutschein",
+    "value_eur": null,
+    "deadline": "2027-01-14",
+    "draw_date": "täglich ab 01.12.2026, Türchen je 6 Wochen geöffnet",
+    "sponsor": "TV Movie (Bauer Media Group)",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und bis zu einmal pro Stunde teilnehmen. Jedes Türchen bleibt 6 Wochen offen. Kostenlose Teilnahme per E-Mail, kein Kauf erforderlich.",
+    "url": "https://www.tvmovie.de/der-grosse-tv-movie-adventskalender-2026-162893",
+    "is_real": 1
+  },
+  {
+    "title": "ALTERNATE XXL Adventskalender 2026: Täglich Gaming- & Hardware-Preise gewinnen",
+    "cat": "handy",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "ALTERNATE Computer GmbH & Co. KG",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und Gaming- und Hardware-Preise sowie Spielwaren gewinnen. Kostenlose Teilnahme direkt auf alternate.de, kein Kauf erforderlich.",
+    "url": "https://www.alternate.de/adventskalender",
+    "is_real": 1
+  },
+  {
+    "title": "netzwelt × MediaMarkt Adventskalender 2026: Lose sammeln, Tech-Preise gewinnen",
+    "cat": "handy",
+    "value_eur": null,
+    "deadline": "2027-01-04",
+    "draw_date": "Anfang Januar 2027",
+    "sponsor": "netzwelt × MediaMarkt",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und Lose für die Hauptverlosung sammeln. Tech-Preise im Gesamtwert über 10.000 €. Kostenlose Teilnahme, kein Kauf erforderlich.",
+    "url": "https://www.netzwelt.de/adventskalender-2023.html",
+    "is_real": 1
+  },
+  {
+    "title": "promobil/CARAVANING Leserwahl 2027: Caravan Dethleffs C'Joy 420 QSH gewinnen",
+    "cat": "reise",
+    "value_eur": 21000,
+    "deadline": "2027-01-31",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "promobil / CARAVANING (Motor Presse Stuttgart)",
+    "description": "Lieblingsreisemobil und -caravan für 2027 wählen und einen Caravan Dethleffs C'Joy 420 QSH (Wert ~21.280 €) gewinnen. Kostenlose Teilnahme per Online-Leserwahl, kein Kauf erforderlich.",
+    "url": "https://www.promobil.de/fahrzeuge/reisemobile-und-caravans-des-jahres-2027-mitmachen-und-tolle-preise-gewinnen/",
+    "is_real": 1
   }
 ]
