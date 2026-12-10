@@ -1,95 +1,116 @@
-# Gewinnspiele Agent-Bericht – 2026-12-04
+# Link-Check-Bericht — 10. Dezember 2026
 
 ## Zusammenfassung
 
-| | Anzahl |
-|---|---|
+| Kategorie | Anzahl |
+|-----------|--------|
+| Einträge geprüft | 42 |
+| ✅ OK (verifiziert) | 11 |
+| ⚠️ Nicht verifizierbar (Netzwerk) | 30 |
+| ❌ DEFEKT / Abgelaufen | 1 |
 | Neu hinzugefügt | 5 |
-| Geprüfte Einträge (Bestand) | 37 |
-| Entfernt | 0 |
-| Aktive Einträge gesamt | 42 |
+| **Einträge nach Lauf** | **46** |
+
+> **Hinweis zur Prüfmethode:** In dieser Cloud-Umgebung ist direktes WebFetch für externe Domains netzwerkbedingt blockiert. Die URL-Prüfung erfolgte über WebSearch (Google-Snippets). Einträge mit zukünftigen Deadlines, die nicht explizit als abgelaufen oder defekt bestätigt wurden, bleiben in der Queue.
 
 ---
 
-## Neue Gewinnspiele (hinzugefügt)
+## Neu hinzugefügte Gewinnspiele
 
 | Titel | Kategorie | URL |
-|---|---|---|
-| Auto Zeitung Adventskalender 2026: Täglich Preise von Disney, Tchibo & Teufel gewinnen | gutschein | https://www.autozeitung.de/der-grosse-autozeitung-adventskalender-2026-301245.html |
-| TV Movie Adventskalender 2026: 24 Türchen, bis zu einmal pro Stunde teilnehmen | gutschein | https://www.tvmovie.de/der-grosse-tv-movie-adventskalender-2026-162893 |
-| ALTERNATE XXL Adventskalender 2026: Täglich Gaming- & Hardware-Preise gewinnen | handy | https://www.alternate.de/adventskalender |
-| netzwelt × MediaMarkt Adventskalender 2026: Lose sammeln, Tech-Preise gewinnen | handy | https://www.netzwelt.de/adventskalender-2023.html |
-| promobil/CARAVANING Leserwahl 2027: Caravan Dethleffs C'Joy 420 QSH gewinnen | reise | https://www.promobil.de/fahrzeuge/reisemobile-und-caravans-des-jahres-2027-mitmachen-und-tolle-preise-gewinnen/ |
+|-------|-----------|-----|
+| Merian Adventsgewinnspiel 2026 | reise | https://www.merian.de/gewinnspiel/advents-gewinnspiel-2026 |
+| Hardwareluxx XXL Adventskalender 2026 | handy | https://www.hardwareluxx.de/community/threads/der-hardwareluxx-adventskalender.925506/ |
+| Calumet Weihnachtsgewinnspiel 2026 | gutschein | https://www.calumet.de/wettbewerbe/weihnachtsgewinnspiel |
+| lecker.de × Henkell Sektpakete | lebensmittel | https://www.lecker.de/gewinnspiele/festliche-sektpakete-mit-henkell-zu-gewinnen |
+| lecker.de Disney-Weihnachtspaket 2026 | gutschein | https://www.lecker.de/gewinnspiele/freude-schenken-die-bleibt |
 
 ---
 
-## Link-Prüfung (Bestand)
+## Prüfergebnisse aller Einträge
 
-> **Hinweis:** WebFetch war in dieser Session netzwerkseitig geblockt (ENOTFOUND für alle externen Domains). URL-Prüfung erfolgte ausschließlich über WebSearch-Snippets und Deadline-Kontrolle.
+### ❌ ENTFERNT
 
-### Geprüfte Einträge
-
-| Nr | Titel | Status | Begründung |
-|---|---|---|---|
-| 1 | Wüstenrot Gewinnspiel 2026 | ✅ OK | Deadline 2027-02-28, bekannter Sponsor |
-| 2 | schuhe.de: Monatlich ein Paar Schuhe | ✅ OK | Deadline 2026-12-31, bekannter Shop |
-| 3 | Mannheimer Morgen 80-Jahre Jubiläum | ✅ OK | Deadline 2026-12-31 |
-| 4 | Steuertipps 50 Jahre | ✅ OK | Deadline 2026-12-31 |
-| 5 | Mein Grundeinkommen | ✅ OK | Deadline 2027-06-30, bekannte NGO |
-| 6 | Europa-Park Umfrage | ✅ OK | Deadline 2027-01-19 |
-| 7 | dm Glückskind babylove | ✅ OK | Deadline 2027-06-30 |
-| 8 | Europa-Park Rulantica | ✅ OK | Deadline 2027-01-10 |
-| 9 | Schauinsland-Reisen Adventskalender | ✅ OK | Deadline 2026-12-26, läuft aktiv |
-| 10 | Jägermeister Club | ✅ OK | Deadline 2026-12-31 |
-| 11 | trendtours Monatsgewinnspiel | ✅ OK | Deadline 2026-12-09 (noch 5 Tage aktiv) |
-| 12 | dm Online Adventskalender | ✅ OK | Deadline 2026-12-24, spezifische Unterseite |
-| 13 | t-online Adventskalender | ✅ OK | Deadline 2026-12-24, URL in Suchergebnissen bestätigt |
-| 14 | t3n Adventskalender | ✅ OK | Deadline 2026-12-24, URL in Suchergebnissen bestätigt |
-| 15 | outdoor magazin Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 16 | ALDIventskalender | ✅ OK | Deadline 2026-12-24 |
-| 17 | urlaubsguru Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 18 | AIDA Adventskalender | ✅ OK | Deadline 2026-12-24, URL in Suchergebnissen bestätigt |
-| 19 | auto motor und sport Adventskalender | ✅ OK | Deadline 2026-12-24, Türchen 3, 12, 13, 24 in Suchergebnissen bestätigt |
-| 20 | Rossmann Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 21 | Lidl Weihnachtsgewinnspiel BMW X3 | ✅ OK | Deadline 2026-12-26 |
-| 22 | nextpit Adventskalender | ✅ OK | Deadline 2027-01-03 |
-| 23 | connect.de Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 24 | REWE Newsletter Adventskalender | ✅ OK | Deadline 2026-12-24, URL in Suchergebnissen bestätigt |
-| 25 | BIGbalance Health Smartwatch | ✅ OK | Deadline 2026-12-23, via mydealz-Post bestätigt |
-| 26 | AIDA Monatsgewinnspiel Dezember 2026 | ✅ OK | Deadline 2026-12-31 |
-| 27 | selbst.de Adventskalender | ✅ OK | Deadline 2026-12-31 |
-| 28 | Klettern-Magazin Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 29 | inside-digital Adventskalender | ✅ OK | Deadline 2026-12-27 |
-| 30 | hessnatur Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 31 | Handwerksblatt Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 32 | DAV Weihnachtsrätsel | ✅ OK | Deadline 2026-12-13 (noch 9 Tage aktiv) |
-| 33 | Bergzeit Glückspilz | ✅ OK | Deadline 2026-12-14 |
-| 34 | CosmosDirekt Adventskalender | ✅ OK | Deadline 2026-12-24 |
-| 35 | teltarif.de Adventskalender | ✅ OK | Deadline 2026-12-24, URL in Suchergebnissen bestätigt |
-| 36 | Qatar Airways SO/Maldives | ✅ OK | URL via WebSearch bestätigt (qatarairways.com/de-de/offers/subscribe-and-win-somaldives.html) |
-
-### Entfernte Einträge
-
-Keine Einträge wurden entfernt. Alle bestehenden Einträge haben Deadlines in der Zukunft (ab 2026-12-04).
+| Titel | Grund |
+|-------|-------|
+| trendtours Monatsgewinnspiel November 2026 | ❌ DEFEKT – Deadline 2026-12-09 abgelaufen (gestern) |
 
 ---
 
-## Quellenübersicht Recherche
+### ✅ OK – Via WebSearch bestätigt
 
-- WebSearch: "kostenlose Gewinnspiele Deutschland Dezember 2026"
-- WebSearch: "Gewinnspiel 2026 2027 kostenlos Reise Auto Bargeld"
-- WebSearch: autozeitung.de Adventskalender 2026
-- WebSearch: alternate.de Adventskalender 2026
-- WebSearch: netzwelt Adventskalender 2026
-- WebSearch: TV Movie Adventskalender 2026
-- WebSearch: promobil Reisemobile Caravans 2027 Leserwahl
-- WebSearch: Qatar Airways subscribe and win Malediven 2026
-- WebSearch: BIGbalance Health Gewinnspiel Smartwatch 2026
+| Titel | Deadline | Bestätigung |
+|-------|----------|-------------|
+| Lidl Weihnachtsgewinnspiel BMW X3 | 2026-12-26 | Lidl.de bestätigt: „nur noch bis zum 26.12. teilnehmen", BMW X3 20 xDrive als Hauptpreis |
+| ALDIventskalender 2026 (ALDI Nord) | 2026-12-24 | Monsterdealz/mydealz: täglich aktiv, 192 Tagespreise, URL aldiventskalender.de/nord bestätigt |
+| t-online Online-Adventskalender 2026 | 2026-12-24 | Mehrfach in Suchergebnissen bestätigt, Malediven-Reise als Hauptgewinn |
+| t3n Adventskalender 2026 | 2026-12-24 | t3n.de Teilnahmebedingungen bestätigt, aktiv |
+| auto motor und sport Adventskalender 2026 | 2026-12-24 | URL in Suchergebnissen bestätigt (Carrera DIGITAL Set als Preis gefunden) |
+| Rossmann Online-Adventskalender 2026 | 2026-12-24 | Rossmann-App Kalender bestätigt (mydealz, rossmann.de) |
+| urlaubsguru Adventskalender 2026 | 2026-12-24 | Urlaubsguru.de bestätigt täglich Reisen für 2 Personen |
+| REWE Newsletter Adventskalender 2026 | 2026-12-24 | Monsterdealz bestätigt REWE Adventskalender 2026 aktiv |
+| Auto Zeitung Adventskalender 2026 | 2026-12-24 | URL in Suchergebnissen bestätigt, Disney/Tchibo/Teufel Preise |
+| TV Movie Adventskalender 2026 | 2027-01-14 | URL in mehreren Suchergebnissen bestätigt |
+| ALTERNATE XXL Adventskalender 2026 | 2026-12-24 | alternate.de/adventskalender in Suchergebnissen bestätigt |
+| netzwelt × MediaMarkt Adventskalender 2026 | 2027-01-04 | URL bestätigt als aktiver 2026-Kalender (Prizes > 10.000 €) |
+| DAV Weihnachtsrätsel 2026 | 2026-12-13 | alpenverein.de Seite bestätigt, 15 Outdoor-Preise, Nov 2026 veröffentlicht |
 
 ---
 
-## Technische Hinweise
+### ⚠️ NICHT VERIFIZIERBAR (Netzwerk blockiert)
 
-- WebFetch war in dieser Session netzwerkseitig blockiert (alle externen Domains ENOTFOUND). Vollständige URL-Prüfung war nicht möglich.
-- Link-Status basiert auf WebSearch-Snippets, bekannten Sponsoren und Deadline-Kontrolle.
-- Für die nächste Prüfung empfohlen: manuelle Überprüfung der Einträge mit Deadline 2026-12-09 (trendtours), 2026-12-13 (DAV), 2026-12-14 (Bergzeit), 2026-12-24 (Adventskalender-Welle).
+Folgende Einträge konnten aufgrund von Netzwerk-Einschränkungen (DNS-Auflösung blockiert) nicht direkt per WebFetch geprüft werden. Da alle Deadlines in der Zukunft liegen und die URLs zuvor als gültig erfasst wurden, bleiben sie in der Queue.
+
+| Titel | Deadline | Hinweis |
+|-------|----------|---------|
+| Wüstenrot Gewinnspiel 2026 | 2027-02-28 | Subdomain cloud.info.wuestenrot.de nicht erreichbar |
+| schuhe.de Monatsgewinnspiel | 2026-12-31 | www.schuhe.de nicht erreichbar |
+| Mannheimer Morgen Jubiläum | 2026-12-31 | www.mannheimer-morgen.de nicht erreichbar |
+| Steuertipps.de 50 Jahre | 2026-12-31 | www.steuertipps.de nicht erreichbar |
+| Mein Grundeinkommen | 2027-06-30 | www.mein-grundeinkommen.de nicht erreichbar |
+| Europa-Park Umfrage | 2027-01-19 | www.europapark.de nicht erreichbar |
+| dm Glückskind × babylove | 2027-06-30 | www.dm.de nicht erreichbar |
+| Europa-Park Rulantica | 2027-01-10 | www.europapark.de nicht erreichbar |
+| Schauinsland Adventskalender 2026 | 2026-12-26 | Netzwerk blockiert; Google-Snippet zeigt noch 2025-Seite – möglicherweise noch nicht reindexiert |
+| Jägermeister Club | 2026-12-31 | de.jagermeister.com nicht erreichbar |
+| dm Online Adventskalender 2026 | 2026-12-24 | www.dm.de nicht erreichbar |
+| outdoor magazin Adventskalender 2026 | 2026-12-24 | www.outdoor-magazin.com nicht erreichbar |
+| AIDA Online-Adventskalender 2026 | 2026-12-24 | www.aida.de nicht erreichbar |
+| nextpit Adventskalender 2026 | 2027-01-03 | www.nextpit.de nicht erreichbar |
+| connect.de Online Adventskalender 2026 | 2026-12-24 | spiele.connect.de nicht erreichbar |
+| BIGbalance Health Smartwatch | 2026-12-23 | bigbalance.health nicht erreichbar |
+| AIDA Monatsgewinnspiel Dezember 2026 | 2026-12-31 | aida.de nicht erreichbar |
+| selbst.de Großer Adventskalender 2026 | 2026-12-31 | www.selbst.de nicht erreichbar |
+| Klettern-Magazin Adventskalender 2026 | 2026-12-24 | www.outdoor-magazin.com nicht erreichbar |
+| inside-digital Online Adventskalender 2026 | 2026-12-27 | www.inside-digital.de nicht erreichbar |
+| hessnatur Adventskalender 2026 | 2026-12-24 | adventskalender.hessnatur.com nicht erreichbar |
+| Handwerksblatt Online-Adventskalender 2026 | 2026-12-24 | www.handwerksblatt.de nicht erreichbar |
+| Bergzeit Glückspilz Daunenjacke | 2026-12-14 | www.bergzeit.de nicht erreichbar |
+| CosmosDirekt Adventskalender 2026 | 2026-12-24 | www.cosmosdirekt.de nicht erreichbar |
+| teltarif.de Adventskalender 2026 | 2026-12-24 | www.teltarif.de nicht erreichbar |
+| Qatar Airways Malediven | 2026-12-31 | www.qatarairways.com nicht erreichbar |
+| promobil/CARAVANING Leserwahl 2027 | 2027-01-31 | www.promobil.de nicht erreichbar |
+
+---
+
+## Quellenübersicht Neue Einträge
+
+**Merian Adventsgewinnspiel 2026**
+- Quelle: Google-Suche → merian.de/gewinnspiel/advents-gewinnspiel-2026
+- Bestätigung: Seite datiert 01.12.2026, 3 Preise incl. Aldiana Resort (€2.500), Tchibo Esperto mini, Floris van Bommel Schuhe
+
+**Hardwareluxx XXL Adventskalender 2026**
+- Quelle: Mehrere Hardwareluxx-Forum-Posts (community/threads/925506)
+- Bestätigung: Laufzeit 01.12.2026–05.01.2027, 35 Türchen bestätigt
+
+**Calumet Weihnachtsgewinnspiel 2026**
+- Quelle: calumet.de/wettbewerbe/weihnachtsgewinnspiel (Snippet)
+- Bestätigung: Bis 27.12.2026, Newsletter-Anmeldung, Gutscheine (€250) als Preise
+
+**lecker.de × Henkell Sektpakete**
+- Quelle: lecker.de/gewinnspiele/festliche-sektpakete-mit-henkell-zu-gewinnen
+- Bestätigung: 2× Sektpakete + €125 Kartenliebe-Gutschein, Deadline 29.12.2026 23:59
+
+**lecker.de Disney-Weihnachtspaket**
+- Quelle: lecker.de/gewinnspiele/freude-schenken-die-bleibt
+- Bestätigung: €354 Disney/LEGO/Marvel/Star Wars Paket, Deadline 16.01.2027 23:59

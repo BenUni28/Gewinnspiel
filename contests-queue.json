@@ -110,17 +110,6 @@
     "is_real": 1
   },
   {
-    "title": "trendtours Monatsgewinnspiel November 2026: Reise nach Südengland für 2 gewinnen",
-    "cat": "reise",
-    "value_eur": 1500,
-    "deadline": "2026-12-09",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "trendtours Touristik GmbH",
-    "description": "Newsletter anmelden und Formular ausfüllen – monatlich eine Reise für 2 Personen gewinnen. Aktueller Preis (Nov. 2026): Premium-Bahnreise nach Südengland. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.trendtours.de/gewinnspiel",
-    "is_real": 1
-  },
-  {
     "title": "dm Online Adventskalender 2026: Täglich Gewinne und dm-Gutscheine",
     "cat": "gutschein",
     "value_eur": null,
@@ -448,6 +437,61 @@
     "sponsor": "promobil / CARAVANING (Motor Presse Stuttgart)",
     "description": "Lieblingsreisemobil und -caravan für 2027 wählen und einen Caravan Dethleffs C'Joy 420 QSH (Wert ~21.280 €) gewinnen. Kostenlose Teilnahme per Online-Leserwahl, kein Kauf erforderlich.",
     "url": "https://www.promobil.de/fahrzeuge/reisemobile-und-caravans-des-jahres-2027-mitmachen-und-tolle-preise-gewinnen/",
+    "is_real": 1
+  },
+  {
+    "title": "Merian Adventsgewinnspiel 2026: Aldiana-Urlaub, Tchibo Esperto & Schuhe gewinnen",
+    "cat": "reise",
+    "value_eur": 2500,
+    "deadline": "2026-12-31",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "Merian (Bauer Media Group)",
+    "description": "Drei exklusive Preise: 1 Woche Aldiana Club Resort für 2 Personen (ca. 2.500 €), Tchibo Esperto mini Kaffeemaschine & Floris van Bommel Schuhe. Kostenlose Teilnahme, kein Kauf erforderlich.",
+    "url": "https://www.merian.de/gewinnspiel/advents-gewinnspiel-2026",
+    "is_real": 1
+  },
+  {
+    "title": "Hardwareluxx XXL Adventskalender 2026: Täglich Tech-Preise bis Januar gewinnen",
+    "cat": "handy",
+    "value_eur": null,
+    "deadline": "2027-01-05",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "Hardwareluxx Media GmbH",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und Tech-Preise gewinnen – 35 Türchen bis zum 5. Januar 2027. Kostenlose Teilnahme im Hardwareluxx-Forum, kein Kauf erforderlich.",
+    "url": "https://www.hardwareluxx.de/community/threads/der-hardwareluxx-adventskalender.925506/",
+    "is_real": 1
+  },
+  {
+    "title": "Calumet Weihnachtsgewinnspiel 2026: Foto-Equipment-Gutscheine gewinnen",
+    "cat": "gutschein",
+    "value_eur": 250,
+    "deadline": "2026-12-27",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "Calumet Photographic GmbH",
+    "description": "Calumet-Newsletter abonnieren und Fotoequipment-Gutscheine (je 250 €) für Eigenmarken (Mathorn, GlareOne, Calumet) sowie Mietequipment-Gutscheine gewinnen. Kostenlose Teilnahme.",
+    "url": "https://www.calumet.de/wettbewerbe/weihnachtsgewinnspiel",
+    "is_real": 1
+  },
+  {
+    "title": "lecker.de × Henkell: 2 festliche Sektpakete + 125 € Kartenliebe-Gutschein gewinnen",
+    "cat": "lebensmittel",
+    "value_eur": 125,
+    "deadline": "2026-12-29",
+    "draw_date": "nach 29.12.2026",
+    "sponsor": "Henkell Freixenet / Heinrich Bauer Verlag KG",
+    "description": "2× festliche Sektpakete (Henkell Trocken, Blanc de Blancs, 0,0 % alkoholfrei) sowie einen Kartenliebe-Gutschein (125 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
+    "url": "https://www.lecker.de/gewinnspiele/festliche-sektpakete-mit-henkell-zu-gewinnen",
+    "is_real": 1
+  },
+  {
+    "title": "lecker.de Disney-Weihnachtspaket 2026: LEGO, Mattel & Star Wars Paket (354 €) gewinnen",
+    "cat": "gutschein",
+    "value_eur": 354,
+    "deadline": "2027-01-16",
+    "draw_date": "nach 16.01.2027",
+    "sponsor": "Disney / Heinrich Bauer Verlag KG",
+    "description": "Disney-Weihnachtspaket mit LEGO Disney Princess, Mattel, Hasbro, Marvel und Star Wars Produkten (Wert 354 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
+    "url": "https://www.lecker.de/gewinnspiele/freude-schenken-die-bleibt",
     "is_real": 1
   }
 ]
