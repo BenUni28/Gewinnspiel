@@ -330,17 +330,6 @@
     "is_real": 1
   },
   {
-    "title": "DAV Weihnachtsrätsel 2026: 15 Outdoor-Preise inkl. Kletterhelm gewinnen",
-    "cat": "sport",
-    "value_eur": null,
-    "deadline": "2026-12-13",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "Deutscher Alpenverein (DAV)",
-    "description": "Lösungswort des Weihnachtsrätsels eintragen und unter 15 Outdoor-Gewinnen ausgelost werden – von Kletterhelmen bis Outdoor-Ausrüstung. Kostenlose Teilnahme per E-Mail-Formular, kein Kauf oder DAV-Mitgliedschaft erforderlich.",
-    "url": "https://www.alpenverein.de/artikel/weihnachtsraetsel_79317623-df81-48ca-beec-eec2d700874d",
-    "is_real": 1
-  },
-  {
     "title": "Bergzeit Glückspilz: 2× La Sportiva Lumina 200 Daunenjacke gewinnen",
     "cat": "sport",
     "value_eur": 1000,
@@ -492,6 +481,61 @@
     "sponsor": "Disney / Heinrich Bauer Verlag KG",
     "description": "Disney-Weihnachtspaket mit LEGO Disney Princess, Mattel, Hasbro, Marvel und Star Wars Produkten (Wert 354 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
     "url": "https://www.lecker.de/gewinnspiele/freude-schenken-die-bleibt",
+    "is_real": 1
+  },
+  {
+    "title": "AUTO BILD Imagestudie 2026/27: CUPRA Raval oder smart #2 gewinnen",
+    "cat": "auto",
+    "value_eur": 70000,
+    "deadline": "2027-02-28",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "AUTO BILD (Axel Springer SE)",
+    "description": "An der AUTO BILD Imagestudie 2026/27 abstimmen und CUPRA Raval (45.250 €) oder smart #2 gewinnen. Kostenlose Online-Abstimmung zu 55 Automarken, kein Kauf erforderlich.",
+    "url": "https://www.autobild.de/artikel/die-besten-marken-in-allen-klassen-2026-27-28881131.html",
+    "is_real": 1
+  },
+  {
+    "title": "HolidayCheck Adventskalender 2026: 27 Traumreisen gewinnen",
+    "cat": "reise",
+    "value_eur": null,
+    "deadline": "2026-12-26",
+    "draw_date": "05.01.2027",
+    "sponsor": "HolidayCheck AG",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und eine von 27 Traumreisen gewinnen. Kostenlose Teilnahme mit HolidayCheck-Konto, kein Kauf erforderlich. Verpasste Türchen nachhol bar bis 26.12.",
+    "url": "https://www.holidaycheck.de/adventskalender",
+    "is_real": 1
+  },
+  {
+    "title": "Aral Adventskalender 2026: Täglich Preise – PS5, SuperCard & Nürburgring-Erlebnis",
+    "cat": "gutschein",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "Aral SE (BP)",
+    "description": "Täglich ab 1. Dezember Türchen öffnen, Frage beantworten und Preise wie PS5, 500 € Aral SuperCard, Segway oder Nürburgring-Rennwagen-Mitfahrt gewinnen. Kostenlose Teilnahme mit Mein Aral-Konto.",
+    "url": "https://mein.aral.de/adventskalender",
+    "is_real": 1
+  },
+  {
+    "title": "GewinnArena Adventskalender 2026: Täglich neue Preise gewinnen",
+    "cat": "gutschein",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "GewinnArena (Seven.One Entertainment Group)",
+    "description": "Täglich ab 1. Dezember ein Türchen öffnen und exklusive Tagespreise gewinnen – 24 Türchen, keine Nachholmöglichkeit. Kostenlose Teilnahme mit GewinnArena-Konto, 18+.",
+    "url": "https://www.gewinnarena.de/adventskalender",
+    "is_real": 1
+  },
+  {
+    "title": "Bundesliga Adventskalender 2026: Trikots & Tickets gewinnen",
+    "cat": "sport",
+    "value_eur": null,
+    "deadline": "2026-12-24",
+    "draw_date": "täglich ab 01.12.2026",
+    "sponsor": "DFL Deutsche Fußball Liga GmbH",
+    "description": "Täglich ab 1. Dezember Bundesliga-Trivia-Frage in der App beantworten und Bundesliga-Trikots, Tickets und weitere Preise gewinnen. Kostenlose Teilnahme mit Bundesliga-Konto, 14+ (Tickets: 18+).",
+    "url": "https://www.bundesliga.com/de/bundesliga/news/participation-offer-advent-calender-2026-sweepstake-40119",
     "is_real": 1
   }
 ]
