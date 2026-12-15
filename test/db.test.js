@@ -118,6 +118,29 @@ describe('queue import', () => {
   test('queue is skipped when file does not exist', () => {
     assert.doesNotThrow(() => createDb(':memory:', { seed: [], queueFile: '/nonexistent/queue.json' }));
   });
+
+  test('invalid JSON queue deactivates nothing', () => {
+    const queueFile = path.join(os.tmpdir(), `queue-bad-${Date.now()}.json`);
+    fs.writeFileSync(queueFile, '{kaputt');
+    const db = createDb(':memory:', { seed: [REAL], queueFile });
+    const row = db.prepare('SELECT active FROM contests WHERE title = ?').get(REAL.title);
+    assert.equal(row.active, 1);
+    fs.unlinkSync(queueFile);
+  });
+
+  test('empty queue array deactivates nothing', () => {
+    const queueFile = writeTempQueue([]);
+    const db = createDb(':memory:', { seed: [REAL], queueFile });
+    const row = db.prepare('SELECT active FROM contests WHERE title = ?').get(REAL.title);
+    assert.equal(row.active, 1);
+    fs.unlinkSync(queueFile);
+  });
+
+  test("existing rows get source='queue' after migration", () => {
+    const db = createDb(':memory:', { seed: [REAL] });
+    const row = db.prepare('SELECT source FROM contests WHERE title = ?').get(REAL.title);
+    assert.equal(row.source, 'queue');
+  });
 });
 
 // ── Expired contests deactivated ──────────────────────────────────────────

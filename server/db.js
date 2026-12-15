@@ -3,6 +3,7 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
+const { syncQueue } = require('./sync');
 
 const SEED = [
   // ── Echte Gewinnspiele (April 2026, Quelle: gewinnspiele-markt.de) ──────
@@ -182,11 +183,21 @@ function createDb(dbPath, { queueFile = null, seed = SEED } = {}) {
     db.exec('ALTER TABLE contests ADD COLUMN draw_date TEXT');
   } catch (_) { /* column already exists */ }
 
+  // Origin of a row: 'queue' (agent) or 'admin' (admin panel). The queue sync
+  // only manages 'queue' rows.
+  try {
+    db.exec("ALTER TABLE contests ADD COLUMN source TEXT NOT NULL DEFAULT 'queue'");
+  } catch (_) { /* column already exists */ }
+
+  // Result of the server-side link check, e.g. 'ok:200', 'dead:404', 'unknown:403'
+  try {
+    db.exec('ALTER TABLE contests ADD COLUMN check_status TEXT');
+  } catch (_) { /* column already exists */ }
+
   const INSERT_STMT = db.prepare(`
     INSERT INTO contests (title, cat, value_eur, icon, deadline, sponsor, description, url, is_real, is_favorite, draw_date)
     VALUES (@title, @cat, @value_eur, @icon, @deadline, @sponsor, @description, @url, @is_real, @is_favorite, @draw_date)
   `);
-  const titleExists = db.prepare('SELECT COUNT(*) AS n FROM contests WHERE title = ?');
 
   // ── Initial seed (only when DB is empty) ───────────────────────────────
   const count = db.prepare('SELECT COUNT(*) AS n FROM contests').get().n;
@@ -207,43 +218,19 @@ function createDb(dbPath, { queueFile = null, seed = SEED } = {}) {
     'UPDATE contests SET active = 0, is_favorite = 0 WHERE is_real = 0 AND active = 1'
   ).run();
 
-  // ── Import queue ───────────────────────────────────────────────────────
-  // Domains blocked because they aggregate third-party contests rather than
-  // linking directly to the contest organiser's own website.
-  const BLOCKED_URL_PREFIXES = [
-    'https://www.einfach-sparsam.de',
-  ];
-
+  // ── Sync queue ─────────────────────────────────────────────────────────
+  // Only a readable, non-empty array is synced — a broken agent run must never
+  // wipe the live listing.
   if (queueFile && fs.existsSync(queueFile)) {
     try {
       const queue = JSON.parse(fs.readFileSync(queueFile, 'utf8'));
       if (Array.isArray(queue) && queue.length > 0) {
-        let added = 0;
-        db.transaction(() => {
-          for (const item of queue) {
-            if (!item.title || !item.cat || !item.deadline) continue;
-            if (titleExists.get(item.title).n > 0) continue;
-            if (item.url && BLOCKED_URL_PREFIXES.some(p => item.url.startsWith(p))) continue;
-            INSERT_STMT.run({
-              title:       item.title,
-              cat:         item.cat,
-              value_eur:   item.value_eur ?? null,
-              icon:        item.icon || '🎁',
-              deadline:    item.deadline,
-              sponsor:     item.sponsor || '',
-              description: item.description || '',
-              url:         item.url || '#',
-              is_real:     item.is_real ? 1 : 0,
-              is_favorite: item.is_favorite ? 1 : 0,
-              draw_date:   item.draw_date ?? null,
-            });
-            added++;
-          }
-        })();
-        if (added > 0) console.log(`Imported ${added} new contest(s) from queue.`);
+        const today = new Date().toISOString().split('T')[0];
+        const r = syncQueue(db, queue, { today });
+        console.log(`Sync: +${r.added} neu, ~${r.updated} aktualisiert, −${r.deactivated} deaktiviert`);
       }
     } catch (e) {
-      console.error('Queue import error:', e.message);
+      console.error('Queue sync error:', e.message);
     }
   }
 
