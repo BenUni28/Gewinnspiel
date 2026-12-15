@@ -365,6 +365,39 @@ function makeCard(c) {
   return el;
 }
 
+// ── Instagram card ─────────────────────────────────────────────────────────
+function makeIgCard(c) {
+  const days   = daysLeft(c.deadline);
+  const urgent = days <= 7;
+  const url    = safeUrl(c.url);
+  const chips  = stepLabels(c.steps).map(l => `<span class="ig-chip">${esc(l)}</span>`).join('');
+
+  const el = document.createElement('article');
+  el.className = 'ig-card';
+  el.id = 'card-' + c.id;
+  el.innerHTML = `
+    <div class="ig-account"><span class="ig-verified" title="Verifizierter Account">✓</span> @${esc(c.ig_account)}</div>
+    <div class="ig-title">${esc(c.title)}</div>
+    <div class="ig-chips">${chips}</div>
+    <div class="ig-meta">
+      <span class="card-days${urgent ? ' urgent' : ''}">${daysLabel(days)}</span>
+      ${c.value_eur != null ? `<span class="ig-value">${esc(fmtVal(c.value_eur))}</span>` : ''}
+    </div>
+    <a class="btn-go btn-ig" href="${url}" target="_blank" rel="noopener noreferrer">Auf Instagram öffnen →</a>
+  `;
+  el.appendChild(makePartBtn(c));
+  return el;
+}
+
+function renderInstagram(list) {
+  const section = document.getElementById('ig-section');
+  const grid    = document.getElementById('ig-grid');
+  if (!section || !grid) return;
+  grid.innerHTML = '';
+  section.classList.toggle('hidden', list.length === 0);
+  list.forEach(c => grid.appendChild(makeIgCard(c)));
+}
+
 // ── Expired card ───────────────────────────────────────────────────────────
 function makeExpiredCard(c) {
   const img    = CAT_IMAGES[c.cat] || CAT_IMAGES['gutschein'];
@@ -451,7 +484,7 @@ async function renderFavorites() {
   syncDrawDates(all);
 
   // Favoriten: manuell im Admin-Panel markiert (is_favorite = 1)
-  const favs = (data.active || []).filter(c => c.is_favorite);
+  const favs = splitByPlatform(data.active).web.filter(c => c.is_favorite);
 
   if (favs.length === 0) {
     section.classList.add('hidden');
@@ -565,7 +598,8 @@ async function render() {
   }
 
   const hiddenCats = loadHiddenCats();
-  const visible = active.filter(c => !hiddenCats.has(c.cat));
+  const { web: visible, instagram } = splitByPlatform(active.filter(c => !hiddenCats.has(c.cat)));
+  renderInstagram(instagram);
 
   const countBadge = document.getElementById('active-grid-count');
   if (countBadge) countBadge.textContent = visible.length;

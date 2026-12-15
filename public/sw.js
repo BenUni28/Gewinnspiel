@@ -1,9 +1,9 @@
 'use strict';
 
-const CACHE = 'gw-v5';
+const CACHE = 'gw-v6';
 const PRECACHE = [
   '/', '/style.css', '/app.js', '/manifest.json', '/icons/icon.svg',
-  '/js/escape.js', '/js/theme-init.js', '/js/hero.js', '/fonts/fonts.css',
+  '/js/escape.js', '/js/instagram.js', '/js/theme-init.js', '/js/hero.js', '/fonts/fonts.css',
 ];
 
 self.addEventListener('install', e => {
