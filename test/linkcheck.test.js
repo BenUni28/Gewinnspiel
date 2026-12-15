@@ -45,6 +45,15 @@ describe('classifyResponse', () => {
   test('redirect to the homepage of another host is kept', () => {
     assert.equal(cls(301, 'https://partner.de/').checkStatus, 'redirect:301');
   });
+
+  test('campaign living at a domain root is not a homepage redirect', () => {
+    const url = 'https://adventskalender.hessnatur.com';
+    assert.equal(cls(301, '/de/', null, url).checkStatus, 'redirect:301');
+  });
+
+  test('redirect that keeps a query string is not a homepage redirect', () => {
+    assert.equal(cls(302, '/?cid=42&s=1').checkStatus, 'redirect:302');
+  });
 });
 
 function fakeResponse(status, location = null) {
@@ -61,12 +70,30 @@ const BASE = { cat: 'reise', deadline: '2099-12-31', sponsor: 'S', is_real: 1 };
 const row = (db, title) => db.prepare('SELECT active, check_status FROM contests WHERE title = ?').get(title);
 
 describe('runLinkCheck', () => {
-  test('deactivates 404 and keeps 403', async () => {
+  test('first dead result only marks the entry as suspect', async () => {
+    const db = dbWith([{ ...BASE, title: 'Verdacht', url: 'https://a.de/tot' }]);
+    const res = await runLinkCheck(db, { fetchImpl: async () => fakeResponse(404) });
+    assert.deepEqual(row(db, 'Verdacht'), { active: 1, check_status: 'suspect:404' });
+    assert.equal(res.suspect, 1);
+    assert.equal(res.dead, 0);
+  });
+
+  test('ok result clears a suspect mark', async () => {
+    const db = dbWith([{ ...BASE, title: 'Erholt', url: 'https://a.de/x' }]);
+    await runLinkCheck(db, { fetchImpl: async () => fakeResponse(404) });
+    await runLinkCheck(db, { fetchImpl: async () => fakeResponse(200) });
+    assert.deepEqual(row(db, 'Erholt'), { active: 1, check_status: 'ok:200' });
+    await runLinkCheck(db, { fetchImpl: async () => fakeResponse(404) });
+    assert.deepEqual(row(db, 'Erholt'), { active: 1, check_status: 'suspect:404' });
+  });
+
+  test('second consecutive dead result deactivates 404 and keeps 403', async () => {
     const db = dbWith([
       { ...BASE, title: 'Tot', url: 'https://a.de/tot' },
       { ...BASE, title: 'Geschuetzt', url: 'https://b.de/x' },
     ]);
     const fetchImpl = async url => fakeResponse(url.includes('tot') ? 404 : 403);
+    await runLinkCheck(db, { fetchImpl });
     const res = await runLinkCheck(db, { fetchImpl });
 
     assert.deepEqual(row(db, 'Tot'), { active: 0, check_status: 'dead:404' });
@@ -86,6 +113,7 @@ describe('runLinkCheck', () => {
   test('sync keeps link-check deactivation', async () => {
     const queue = [{ ...BASE, title: 'Bleibt aus', url: 'https://d.de/x' }];
     const db = dbWith(queue);
+    await runLinkCheck(db, { fetchImpl: async () => fakeResponse(404) });
     await runLinkCheck(db, { fetchImpl: async () => fakeResponse(404) });
     syncQueue(db, queue, { today: '2026-12-15' });
     assert.equal(row(db, 'Bleibt aus').active, 0);

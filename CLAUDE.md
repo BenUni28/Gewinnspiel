@@ -211,7 +211,8 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
 ### Server-Link-Check (`server/linkcheck.js`)
 
 - Läuft 60 s nach dem Start und danach alle 24 h, prüft jeden aktiven echten Eintrag (5 parallel, 10 s Timeout)
-- **404/410** oder **Redirect auf die Startseite derselben Domain** → Eintrag wird deaktiviert (`check_status = 'dead:…'`)
+- **404/410** oder **Redirect auf die Startseite derselben Domain** → beim ersten Mal nur `suspect:…` (bleibt online), beim **zweiten Befund in Folge** deaktiviert (`dead:…`). Jedes andere Ergebnis setzt den Verdacht zurück.
+- Kein Startseiten-Redirect, wenn die Gewinnspiel-URL selbst schon auf der Domain-Wurzel liegt oder das Ziel Parameter (`?…`) trägt
 - **403/429/5xx/Timeout/Netzfehler** → nur vermerkt (`unknown:…`), Eintrag bleibt online (Bot-Schutz ist häufig)
 - Ergebnis steht im Admin-Panel in der Spalte „Link"
 

@@ -11,11 +11,16 @@ const HOMEPAGE_PATH = /^\/(home\/?|[a-z]{2}([-_][a-z]{2})?\/?)?$/i;
 
 const bareHost = h => h.toLowerCase().replace(/^www\./, '');
 
+// A redirect only counts as "sent to the start page" when the contest URL itself was a
+// specific page and the target is a bare start page (no query string). Campaigns that
+// live at a domain root (e.g. adventskalender.example.com → /de/) are not affected.
 function isHomepageRedirect(url, location) {
   if (!location) return false;
   try {
     const from = new URL(url);
     const to   = new URL(location, url);
+    if (HOMEPAGE_PATH.test(from.pathname)) return false;
+    if (to.search) return false;
     return bareHost(from.hostname) === bareHost(to.hostname) && HOMEPAGE_PATH.test(to.pathname);
   } catch {
     return false;
@@ -61,10 +66,13 @@ async function probe(url, fetchImpl, timeoutMs) {
 
 /**
  * Check every active real contest link once and store the result.
- * @returns {Promise<{ checked: number, ok: number, dead: number, unknown: number }>}
+ * Two strikes: the first dead result only marks the entry 'suspect:…'; it goes
+ * offline when the next run (24 h later) is dead again. Any non-dead result
+ * clears the mark. This absorbs transient 404s and one-off geo/bot redirects.
+ * @returns {Promise<{ checked: number, ok: number, suspect: number, dead: number, unknown: number }>}
  */
 async function runLinkCheck(db, { fetchImpl = fetch, concurrency = 5, timeoutMs = 10000 } = {}) {
-  const rows = db.prepare('SELECT id, url FROM contests WHERE active = 1 AND is_real = 1').all()
+  const rows = db.prepare('SELECT id, url, check_status FROM contests WHERE active = 1 AND is_real = 1').all()
     .filter(r => isHttpUrl(r.url));
   const save = db.prepare(`
     UPDATE contests
@@ -72,23 +80,29 @@ async function runLinkCheck(db, { fetchImpl = fetch, concurrency = 5, timeoutMs 
         active = CASE WHEN @deactivate = 1 THEN 0 ELSE active END
     WHERE id = @id
   `);
-  const stats = { checked: 0, ok: 0, dead: 0, unknown: 0 };
+  const stats = { checked: 0, ok: 0, suspect: 0, dead: 0, unknown: 0 };
 
   let next = 0;
   async function worker() {
     while (next < rows.length) {
       const r = rows[next++];
-      const { checkStatus, deactivate } = classifyResponse(await probe(r.url, fetchImpl, timeoutMs));
+      let { checkStatus, deactivate } = classifyResponse(await probe(r.url, fetchImpl, timeoutMs));
+      const firstStrike = deactivate && !String(r.check_status || '').startsWith('suspect:');
+      if (firstStrike) {
+        checkStatus = checkStatus.replace(/^dead:/, 'suspect:');
+        deactivate = false;
+      }
       save.run({ id: r.id, checkStatus, deactivate: deactivate ? 1 : 0 });
       stats.checked++;
       if (deactivate) stats.dead++;
+      else if (firstStrike) stats.suspect++;
       else if (checkStatus.startsWith('ok:') || checkStatus.startsWith('redirect:')) stats.ok++;
       else stats.unknown++;
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, rows.length) }, worker));
 
-  console.log(`Link-Check: ${stats.checked} geprüft, ${stats.ok} ok, ${stats.dead} tot, ${stats.unknown} unklar`);
+  console.log(`Link-Check: ${stats.checked} geprüft, ${stats.ok} ok, ${stats.suspect} verdächtig, ${stats.dead} tot, ${stats.unknown} unklar`);
   return stats;
 }
 
