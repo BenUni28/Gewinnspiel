@@ -88,6 +88,13 @@ describe('syncQueue', () => {
     assert.equal(res.skipped, 1);
   });
 
+  test('skips entries whose deadline is not an ISO date', () => {
+    const db = freshDb();
+    const res = syncQueue(db, [{ ...ENTRY, deadline: '24.12.2026' }], OPTS);
+    assert.equal(row(db, ENTRY.title), undefined);
+    assert.equal(res.skipped, 1);
+  });
+
   test('first occurrence wins for duplicate titles in queue', () => {
     const db = freshDb();
     syncQueue(db, [ENTRY, { ...ENTRY, url: 'https://example.com/zweite' }], OPTS);

@@ -6,6 +6,9 @@ const BLOCKED_URL_PREFIXES = [
   'https://www.einfach-sparsam.de',
 ];
 
+// Deadlines are compared as strings, so only YYYY-MM-DD sorts correctly.
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 function isHttpUrl(url) {
   if (typeof url !== 'string' || !url) return false;
   try {
@@ -61,7 +64,7 @@ function syncQueue(db, queue, { today }) {
     const seen = new Set();
 
     for (const item of queue) {
-      if (!item || !item.title || !item.cat || !item.deadline) { stats.skipped++; continue; }
+      if (!item || !item.title || !item.cat || !ISO_DATE.test(item.deadline || '')) { stats.skipped++; continue; }
       if (seen.has(item.title)) continue;
       if (item.url && (!isHttpUrl(item.url) || BLOCKED_URL_PREFIXES.some(p => item.url.startsWith(p)))) {
         stats.skipped++;
