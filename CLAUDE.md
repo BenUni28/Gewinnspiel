@@ -35,10 +35,16 @@ Die Seite ist kostenlos, werbefrei und ohne Registrierung nutzbar.
 │   ├── index.html             ← SPA-Einstieg (Space Grotesk Font, Hero-Heading)
 │   ├── style.css              ← Alle Stile (Dark Theme, CSS-Variablen)
 │   ├── app.js                 ← Frontend-Logik (Karten, Favoriten, Filter)
-│   └── admin.html             ← Admin-Panel (passwortgeschützt)
+│   ├── admin.html / admin.js  ← Admin-Panel (passwortgeschützt)
+│   ├── js/escape.js           ← esc()/safeUrl() – PFLICHT für jeden dynamischen Wert in innerHTML
+│   ├── js/theme-init.js       ← Theme vor dem ersten Paint (CSP verbietet Inline-Skripte)
+│   └── fonts/                 ← selbst gehostete Schriften (fonts.css + WOFF2)
 ├── server/
-│   ├── index.js               ← Express-App, CSP, Rate-Limiting, trust proxy
-│   ├── db.js                  ← SQLite-Setup, Seed, Queue-Import beim Start
+│   ├── index.js               ← Start: App + täglicher Link-Check
+│   ├── app.js                 ← Express-App, CSP, Rate-Limiting, trust proxy
+│   ├── db.js                  ← SQLite-Setup, Migrationen, Seed, ruft Queue-Sync beim Start
+│   ├── sync.js                ← Queue-Sync (einfügen / aktualisieren / deaktivieren), isHttpUrl
+│   ├── linkcheck.js           ← Täglicher serverseitiger Link-Check
 │   └── routes/
 │       ├── contests.js        ← GET /api/contests (Filter: cat, q, active)
 │       └── admin.js           ← Admin-API (Passwort aus .env: ADMIN_PASSWORD)
@@ -62,8 +68,8 @@ In der UI heißt `handy` → **Technik** (Mapping in `app.js` → `CATS`).
 - CSP muss `https://images.unsplash.com` in `imgSrc` erlauben
 
 ### Fonts
-- **Space Grotesk** (Google Fonts) für Headings + Logo
-- CSP muss `fonts.googleapis.com` (styleSrc) + `fonts.gstatic.com` (fontSrc) erlauben
+- **Space Grotesk** (Text, Logo) und **Playfair Display** (Hero-Überschrift), selbst gehostet unter `public/fonts/` (variable WOFF2, Latin-Subset)
+- Keine Google-Fonts-Domains einbinden: CSP erlaubt nur `'self'` für Fonts (Datenschutz, keine IP-Übertragung an Google)
 
 ### Favoriten-Logik (renderFavorites in app.js)
 - Nur Einträge mit `is_real = 1` UND direkter URL (nicht `#`)
@@ -89,7 +95,7 @@ Ein Eintrag darf in die Queue (`contests-queue.json`) NUR wenn:
 | ❌ Drittanbieter-Aggregatoren | URL darf NICHT von einer fremden Gewinnspiel-Seite stammen — nur direkte URLs des Veranstalters |
 
 ### Geblockte Domains (Queue-Import)
-URLs mit diesen Präfixen werden beim Import automatisch übersprungen (`server/db.js` → `BLOCKED_URL_PREFIXES`):
+URLs mit diesen Präfixen werden beim Import automatisch übersprungen (`server/sync.js` → `BLOCKED_URL_PREFIXES`). Ebenso jede URL, die nicht mit `http://` oder `https://` beginnt:
 - `https://www.einfach-sparsam.de` — Drittanbieter-Aggregator, nicht der direkte Veranstalter
 
 ---
@@ -103,6 +109,7 @@ URLs mit diesen Präfixen werden beim Import automatisch übersprungen (`server/
 3. **HTTP 403 → Snippet-Pflicht:** WebSearch `"[exakter Gewinnspiel-Titel]" site:[domain.de]` ausführen. Zeigt das Ergebnis-Snippet den konkreten Preis und ein Datum? Wenn ja: OK. Wenn nein oder unklar → **ABLEHNEN**.
 4. **HTTP 404 oder Redirect zur Startseite → sofort ABLEHNEN.**
 5. **Generischer Pfad (s. unten) → ABLEHNEN**, auch wenn der Abruf technisch erfolgreich war.
+6. **WebFetch nicht verfügbar** (z.B. DNS-Fehler, Netzwerk geblockt): Ein **neuer** Eintrag darf nur aufgenommen werden, wenn das WebSearch-Snippet konkreten Preis **und** Datum zeigt. Ohne beides: **nicht aufnehmen**, im Bericht als „nicht verifizierbar – nicht aufgenommen" listen.
 
 ### Abgelehnte URL-Muster
 
@@ -155,8 +162,13 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
 1. Agent schreibt `contests-queue.json` (mergt mit bestehenden Einträgen)
 2. Agent pusht auf `main`
 3. Railway erkennt den Push → baut + deployed automatisch
-4. Beim Start liest `server/db.js` die Queue und importiert neue Einträge in SQLite
-5. Duplikate werden per Titel-Check übersprungen
+4. Beim Start synchronisiert `server/sync.js` die Queue mit SQLite (Abgleich per Titel):
+   - neue Titel werden eingefügt, bestehende **aktualisiert** (URL, Deadline, `draw_date`, Beschreibung, Wert …)
+   - **Einträge, die nicht mehr in der Queue stehen, werden deaktiviert** — Entfernen aus der Queue nimmt den Eintrag also offline
+   - Im Admin-Panel angelegte, bearbeitete oder deaktivierte Einträge (`source = 'admin'`) fasst der Sync nie an
+   - Eine leere oder ungültige Queue deaktiviert **nichts**
+   - Ein vom Server-Link-Check als tot markierter Eintrag wird nur reaktiviert, wenn sich seine URL ändert
+5. Gleicher Titel mehrfach in der Queue → das erste Vorkommen gilt
 
 **Wichtig:** Der Agent kann Railway nicht direkt ansprechen. Nur Git-Push → Auto-Deploy.
 
@@ -172,7 +184,8 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
   "description": "Kurze Beschreibung",
   "url":         "https://…",
   "is_real":     1,                // 1 = echtes Gewinnspiel, 0 = Demo
-  "value_eur":   999               // Gewinnwert in €, null wenn nicht angegeben
+  "value_eur":   999,              // Gewinnwert in €, null wenn nicht angegeben
+  "entry_type":  "formular"        // optional: formular|newsletter|konto|quiz|social – Art der Teilnahme (Anzeige ab Phase 2, ab sofort pflegen)
 }
 ```
 
@@ -193,7 +206,14 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
 
 - `app.set('trust proxy', 1)` ist gesetzt — nötig wegen Railway's Load Balancer (X-Forwarded-For)
 - Ohne `trust proxy` wirft `express-rate-limit` einen `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR` Fehler
-- Umgebungsvariablen in Railway: `PORT` (auto), `ADMIN_KEY`
+- Umgebungsvariablen in Railway: `PORT` (auto), `ADMIN_KEY`, optional `LINK_CHECK=off` (schaltet den Server-Link-Check ab)
+
+### Server-Link-Check (`server/linkcheck.js`)
+
+- Läuft 60 s nach dem Start und danach alle 24 h, prüft jeden aktiven echten Eintrag (5 parallel, 10 s Timeout)
+- **404/410** oder **Redirect auf die Startseite derselben Domain** → Eintrag wird deaktiviert (`check_status = 'dead:…'`)
+- **403/429/5xx/Timeout/Netzfehler** → nur vermerkt (`unknown:…`), Eintrag bleibt online (Bot-Schutz ist häufig)
+- Ergebnis steht im Admin-Panel in der Spalte „Link"
 
 ---
 
@@ -205,7 +225,10 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
 **Verwaltung:** https://claude.ai/code/scheduled
 
 Der Agent:
-1. Recherchiert 5–10 neue kostenlose Gewinnspiele inkl. `draw_date` (Auslosungsdatum aus den TnBs)
+1. Recherchiert 5–10 neue kostenlose Gewinnspiele inkl. `draw_date` (Auslosungsdatum aus den TnBs) und `entry_type`
+   - **Ziel: mindestens 25 aktive Einträge, davon mindestens 10 mit Deadline mehr als 30 Tage in der Zukunft**
+   - Kategorien mit weniger als 3 aktiven Einträgen bei der Recherche bevorzugen
+   - Ab 1. Dezember gezielt Gewinnspiele mit Laufzeit bis Januar/Februar suchen (Adventskalender enden alle am 24.–26.12.)
 2. Prüft alle URLs in der Queue — für jede URL: WebFetch + Inhaltsprüfung nach den URL-Pflichtregeln (s.o.)
 3. Entfernt: abgelaufene, kostenpflichtige, defekte, und generische/Homepage-URLs
 4. Pusht `contests-queue.json` + `link-check-report.md` + **`agent-reports/YYYY-MM-DD.md`** (Pflicht, s.u.)
