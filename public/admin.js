@@ -157,11 +157,11 @@ async function loadContests() {
 
       const searchText = `${c.title} ${c.sponsor} ${c.cat}`.toLowerCase().replace(/"/g, '');
       return `
-        <tr${!c.active ? ' class="row-inactive"' : ''} data-search="${searchText}">
+        <tr${!c.active ? ' class="row-inactive"' : ''} data-search="${esc(searchText)}">
           <td style="color:var(--muted)">#${c.id}</td>
-          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.icon} ${c.title}</td>
-          <td style="color:var(--muted)">${c.cat}</td>
-          <td style="color:var(--muted)">${c.deadline}</td>
+          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.icon)} ${esc(c.title)}</td>
+          <td style="color:var(--muted)">${esc(c.cat)}</td>
+          <td style="color:var(--muted)">${esc(c.deadline)}</td>
           <td><span class="badge ${c.is_real ? 'badge-real' : 'badge-demo'}">${c.is_real ? 'Echt' : 'Demo'}</span></td>
           <td><span class="badge ${c.active ? '' : 'badge-off'}">${c.active ? 'Aktiv' : 'Inaktiv'}</span></td>
           <td>${favBtn}</td>
@@ -187,7 +187,7 @@ async function loadContests() {
       btn.addEventListener('click', () => deactivate(parseInt(btn.dataset.id), btn));
     });
   } catch (e) {
-    tbody.innerHTML = `<tr><td class="load-row err" colspan="8">✗ ${e.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td class="load-row err" colspan="8">✗ ${esc(e.message)}</td></tr>`;
   }
 }
 
@@ -315,7 +315,7 @@ async function loadAgentReports() {
       return;
     }
     wrap.innerHTML = list.map(r => `
-      <div class="report-item" data-date="${r.date}">
+      <div class="report-item" data-date="${esc(r.date)}">
         <button class="report-header">
           <span>${formatReportDate(r.date)}</span>
           <svg class="report-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -340,14 +340,14 @@ async function loadAgentReports() {
             const md = await r.text();
             content.innerHTML = renderMd(md);
           } catch (e) {
-            content.innerHTML = `<p style="color:var(--red)">Fehler: ${e.message}</p>`;
+            content.innerHTML = `<p style="color:var(--red)">Fehler: ${esc(e.message)}</p>`;
             delete item.dataset.loaded;
           }
         }
       });
     });
   } catch (e) {
-    wrap.innerHTML = `<p style="color:var(--red);font-size:0.84rem">✗ ${e.message}</p>`;
+    wrap.innerHTML = `<p style="color:var(--red);font-size:0.84rem">✗ ${esc(e.message)}</p>`;
   }
 }
 

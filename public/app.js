@@ -270,7 +270,7 @@ function makeFavCard(c) {
   const days   = daysLeft(c.deadline);
   const urgent = days <= 7;
   const clock  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
-  const hasUrl = c.url && c.url !== '#';
+  const hasUrl = safeUrl(c.url) !== '#';
   const img    = CAT_IMAGES[c.cat] || CAT_IMAGES['gutschein'];
 
   const el = document.createElement('div');
@@ -278,22 +278,22 @@ function makeFavCard(c) {
   el.innerHTML = `
     <span class="fav-badge">★ Favorit</span>
     <div class="card-img-wrap">
-      <img class="card-img" src="${img}" alt="${CATS[c.cat] || c.cat}" loading="lazy" />
+      <img class="card-img" src="${img}" alt="${esc(CATS[c.cat] || c.cat)}" loading="lazy" />
     </div>
     <div class="fav-top">
       <div class="fav-head">
-        <div class="fav-cat">${CATS[c.cat] || c.cat}</div>
-        <div class="fav-title">${c.title}</div>
+        <div class="fav-cat">${esc(CATS[c.cat] || c.cat)}</div>
+        <div class="fav-title">${esc(c.title)}</div>
       </div>
     </div>
     <div class="fav-body">
       <div class="fav-row">
         <span class="fav-days${urgent ? ' urgent' : ''}">${clock}${daysLabel(days)}</span>
       </div>
-      <div class="fav-sponsor">${c.sponsor}</div>
+      <div class="fav-sponsor">${esc(c.sponsor)}</div>
     </div>
     ${hasUrl
-      ? `<a class="btn-fav" href="${c.url}" target="_blank" rel="noopener noreferrer">Jetzt teilnehmen →</a>`
+      ? `<a class="btn-fav" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer">Jetzt teilnehmen →</a>`
       : `<button class="btn-fav">Jetzt teilnehmen →</button>`}
   `;
 
@@ -347,27 +347,27 @@ function makeCard(c) {
   el.className = 'card' + (c.is_real ? ' is-real' : '');
   el.id = 'card-' + c.id;
 
-  const hasUrl = c.url && c.url !== '#';
+  const hasUrl = safeUrl(c.url) !== '#';
   const btn    = hasUrl
-    ? `<a class="btn-go" href="${c.url}" target="_blank" rel="noopener noreferrer">Jetzt teilnehmen →</a>`
+    ? `<a class="btn-go" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer">Jetzt teilnehmen →</a>`
     : `<button class="btn-go">Jetzt teilnehmen →</button>`;
 
   el.innerHTML = `
     <div class="card-img-wrap">
-      <img class="card-img" src="${img}" alt="${CATS[c.cat] || c.cat}" loading="lazy" />
+      <img class="card-img" src="${img}" alt="${esc(CATS[c.cat] || c.cat)}" loading="lazy" />
     </div>
     <div class="card-top">
       <div class="card-head">
-        <div class="card-cat">${CATS[c.cat] || c.cat}</div>
-        <div class="card-title">${c.title}</div>
+        <div class="card-cat">${esc(CATS[c.cat] || c.cat)}</div>
+        <div class="card-title">${esc(c.title)}</div>
       </div>
     </div>
     <div class="card-body">
-      <div class="card-desc">${c.description}</div>
+      <div class="card-desc">${esc(c.description)}</div>
       <div class="card-row">
         <span class="card-days${urgent ? ' urgent' : ''}">${clock}${daysLabel(days)}</span>
       </div>
-      <div class="card-sponsor">${c.sponsor}</div>
+      <div class="card-sponsor">${esc(c.sponsor)}</div>
     </div>
     ${btn}
   `;
@@ -388,7 +388,7 @@ function makeCard(c) {
 // ── Expired card ───────────────────────────────────────────────────────────
 function makeExpiredCard(c) {
   const img    = CAT_IMAGES[c.cat] || CAT_IMAGES['gutschein'];
-  const hasUrl = c.url && c.url !== '#';
+  const hasUrl = safeUrl(c.url) !== '#';
 
   const el = document.createElement('article');
   el.className = 'card expired-card';
@@ -396,25 +396,25 @@ function makeExpiredCard(c) {
 
   el.innerHTML = `
     <div class="card-img-wrap">
-      <img class="card-img" src="${img}" alt="${CATS[c.cat] || c.cat}" loading="lazy" />
+      <img class="card-img" src="${img}" alt="${esc(CATS[c.cat] || c.cat)}" loading="lazy" />
     </div>
     <div class="card-top">
       <div class="card-head">
-        <div class="card-cat">${CATS[c.cat] || c.cat}</div>
-        <div class="card-title">${c.title}</div>
+        <div class="card-cat">${esc(CATS[c.cat] || c.cat)}</div>
+        <div class="card-title">${esc(c.title)}</div>
       </div>
     </div>
     <div class="card-body">
       <div class="card-row">
         <span class="card-days expired-label">Abgelaufen ${fmtDate(c.deadline)}</span>
       </div>
-      <div class="card-sponsor">${c.sponsor}</div>
+      <div class="card-sponsor">${esc(c.sponsor)}</div>
       <div class="card-draw-info${c.draw_date ? '' : ' unknown'}">
-        🏆 ${c.draw_date ? 'Auslosung: ' + c.draw_date : 'Auslosungsdatum unbekannt'}
+        🏆 ${c.draw_date ? 'Auslosung: ' + esc(c.draw_date) : 'Auslosungsdatum unbekannt'}
       </div>
     </div>
     ${hasUrl
-      ? `<a class="btn-go btn-check-result" href="${c.url}" target="_blank" rel="noopener noreferrer">Ergebnisse prüfen →</a>`
+      ? `<a class="btn-go btn-check-result" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer">Ergebnisse prüfen →</a>`
       : `<span class="btn-go btn-no-url">Kein Link verfügbar</span>`}
   `;
 
@@ -529,19 +529,19 @@ function renderParticipations(newId = null) {
     const card = document.createElement('div');
     card.className = 'part-card' + (expired ? ' expired' : '') + (p.id === newId ? ' part-card-new' : '');
     const drawLine = p.draw_date
-      ? `<span class="part-card-draw">Auslosung: ${p.draw_date}</span>`
+      ? `<span class="part-card-draw">Auslosung: ${esc(p.draw_date)}</span>`
       : `<span class="part-card-draw not-found">Auslosung: nicht angegeben</span>`;
 
     card.innerHTML = `
       <div class="part-card-main">
-        <div class="part-card-title">${p.title}</div>
+        <div class="part-card-title">${esc(p.title)}</div>
         <div class="part-card-meta">
           <span class="part-card-deadline${urgent ? ' urgent' : expired ? ' expired-date' : ''}">${dText}</span>
-          <span class="part-card-sponsor">${p.sponsor}</span>
+          <span class="part-card-sponsor">${esc(p.sponsor)}</span>
         </div>
         ${drawLine}
       </div>
-      <button class="part-remove" data-id="${p.id}" aria-label="Entfernen">×</button>
+      <button class="part-remove" data-id="${esc(p.id)}" aria-label="Entfernen">×</button>
     `;
     card.querySelector('.part-remove').addEventListener('click', () => removeParticipation(p.id));
     card.addEventListener('click', e => {
