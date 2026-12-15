@@ -135,7 +135,7 @@ $('edit-form').addEventListener('submit', saveEdit);
 // ── Contest list ────────────────────────────────────────────────────────────
 async function loadContests() {
   const tbody = $('table-body');
-  tbody.innerHTML = '<tr><td class="load-row" colspan="8">Laden…</td></tr>';
+  tbody.innerHTML = '<tr><td class="load-row" colspan="9">Laden…</td></tr>';
   try {
     const res = await fetch('/api/admin/contests', {
       headers: { 'Authorization': 'Bearer ' + getKey() },
@@ -164,6 +164,7 @@ async function loadContests() {
           <td style="color:var(--muted)">${esc(c.deadline)}</td>
           <td><span class="badge ${c.is_real ? 'badge-real' : 'badge-demo'}">${c.is_real ? 'Echt' : 'Demo'}</span></td>
           <td><span class="badge ${c.active ? '' : 'badge-off'}">${c.active ? 'Aktiv' : 'Inaktiv'}</span></td>
+          <td>${linkBadge(c.check_status)}</td>
           <td>${favBtn}</td>
           <td>
             <button class="edit-btn" data-id="${c.id}">✏ Bearbeiten</button>
@@ -187,8 +188,17 @@ async function loadContests() {
       btn.addEventListener('click', () => deactivate(parseInt(btn.dataset.id), btn));
     });
   } catch (e) {
-    tbody.innerHTML = `<tr><td class="load-row err" colspan="8">✗ ${esc(e.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td class="load-row err" colspan="9">✗ ${esc(e.message)}</td></tr>`;
   }
+}
+
+// Result of the daily server-side link check
+function linkBadge(status) {
+  if (!status) return '<span style="color:var(--muted)">–</span>';
+  const cls = status.startsWith('ok:') ? 'badge-real'
+            : status.startsWith('dead:') ? 'badge-off'
+            : 'badge-demo';
+  return `<span class="badge ${cls}" title="Server-Link-Check">${esc(status)}</span>`;
 }
 
 async function deactivate(id, btn) {
