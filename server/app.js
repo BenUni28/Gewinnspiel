@@ -18,9 +18,9 @@ function createApp(db) {
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc:  ["'self'"],
-        styleSrc:   ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        fontSrc:    ["'self'", 'https://fonts.gstatic.com'],
-        imgSrc:     ["'self'", 'data:', 'https://images.unsplash.com', 'https://logo.clearbit.com'],
+        styleSrc:   ["'self'", "'unsafe-inline'"],
+        fontSrc:    ["'self'"],
+        imgSrc:     ["'self'", 'data:', 'https://images.unsplash.com'],
         connectSrc: ["'self'"],
         workerSrc:  ["'self'"],
         manifestSrc: ["'self'"],

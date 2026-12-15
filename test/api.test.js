@@ -50,17 +50,39 @@ describe('CSP headers', () => {
     assert.ok(csp.includes('https://images.unsplash.com'), `imgSrc missing Unsplash. CSP: ${csp}`);
   });
 
-  // Bug 5: Google Fonts were blocked
-  test('styleSrc includes https://fonts.googleapis.com', async () => {
+  // Fonts are self-hosted: no IP addresses are sent to Google
+  test('CSP does not reference Google Fonts', async () => {
     const res = await fetch(base);
     const csp = res.headers.get('content-security-policy');
-    assert.ok(csp.includes('https://fonts.googleapis.com'), `styleSrc missing Google Fonts. CSP: ${csp}`);
+    assert.ok(!csp.includes('fonts.googleapis.com'), `CSP still allows googleapis: ${csp}`);
+    assert.ok(!csp.includes('fonts.gstatic.com'), `CSP still allows gstatic: ${csp}`);
   });
 
-  test('fontSrc includes https://fonts.gstatic.com', async () => {
+  test('CSP does not reference clearbit', async () => {
     const res = await fetch(base);
     const csp = res.headers.get('content-security-policy');
-    assert.ok(csp.includes('https://fonts.gstatic.com'), `fontSrc missing gstatic. CSP: ${csp}`);
+    assert.ok(!csp.includes('clearbit'), `CSP still allows clearbit: ${csp}`);
+  });
+
+  // Inline scripts are blocked by the CSP, so the page must not depend on any
+  test('index.html has no inline script', async () => {
+    const html = await (await fetch(base)).text();
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'index.html contains an inline <script>');
+  });
+
+  test('fonts.css is served', async () => {
+    // The SPA fallback answers every path with index.html, so check the type too
+    const res = await fetch(`${base}/fonts/fonts.css`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /text\/css/);
+    assert.match(await res.text(), /@font-face/);
+  });
+
+  test('pages do not load Google Fonts', async () => {
+    for (const p of ['/', '/impressum.html', '/datenschutz.html']) {
+      const html = await (await fetch(base + p)).text();
+      assert.ok(!html.includes('fonts.googleapis.com'), `${p} still links Google Fonts`);
+    }
   });
 
   // Admin JS was broken because inline scripts were blocked — scriptSrc must NOT have unsafe-inline

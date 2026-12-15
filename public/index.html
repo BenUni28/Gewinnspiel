@@ -18,20 +18,9 @@
   <meta name="twitter:description" content="Kostenlose Gewinnspiele aus Deutschland – täglich aktualisiert, seriös, direkt verlinkt." />
   <meta name="twitter:image"      content="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200&h=630&fit=crop&auto=format&q=80" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="style.css" />
 
-  <!-- Three.js via Import Map -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    }
-  }
-  </script>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#07070f" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -39,9 +28,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gewinnspiele" />
   <link rel="apple-touch-icon" href="/icons/icon.svg" />
-  <script>if(localStorage.getItem('gw_theme')==='light')document.body.classList.add('light-mode');</script>
 </head>
 <body>
+  <script src="/js/theme-init.js"></script>
 
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>

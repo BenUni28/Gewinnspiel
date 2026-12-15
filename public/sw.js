@@ -1,7 +1,10 @@
 'use strict';
 
-const CACHE = 'gw-v4';
-const PRECACHE = ['/', '/style.css', '/app.js', '/manifest.json', '/icons/icon.svg'];
+const CACHE = 'gw-v5';
+const PRECACHE = [
+  '/', '/style.css', '/app.js', '/manifest.json', '/icons/icon.svg',
+  '/js/escape.js', '/js/theme-init.js', '/js/hero.js', '/fonts/fonts.css',
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)));
