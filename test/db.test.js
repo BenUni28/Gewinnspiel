@@ -158,3 +158,39 @@ describe('expired deactivation', () => {
     assert.equal(row.active, 1);
   });
 });
+
+// ── Migration from a pre-sync database (production upgrade path) ───────────
+describe('source migration', () => {
+  const Database = require('better-sqlite3');
+
+  function oldSchemaDb(rows) {
+    const file = path.join(os.tmpdir(), `old-${Date.now()}-${Math.random()}.db`);
+    const old = new Database(file);
+    old.exec(`CREATE TABLE contests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, cat TEXT NOT NULL,
+      value_eur REAL, icon TEXT NOT NULL DEFAULT '🎁', deadline TEXT NOT NULL,
+      sponsor TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '#',
+      is_real INTEGER NOT NULL DEFAULT 0, is_favorite INTEGER NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT '2026-01-01T00:00:00Z',
+      draw_date TEXT)`);
+    const ins = old.prepare(`INSERT INTO contests (title, cat, deadline, sponsor, url, is_real, active)
+                             VALUES (@title, 'reise', '2099-12-31', 'S', 'https://example.com/x', 1, @active)`);
+    rows.forEach(r => ins.run(r));
+    old.close();
+    return file;
+  }
+
+  test('rows switched off before the upgrade stay off and become admin-owned', () => {
+    const file = oldSchemaDb([{ title: 'Admin Aus', active: 0 }, { title: 'Normal', active: 1 }]);
+    const queueFile = writeTempQueue([
+      { ...REAL, title: 'Admin Aus', url: 'https://example.com/x' },
+      { ...REAL, title: 'Normal', url: 'https://example.com/x' },
+    ]);
+    const db = createDb(file, { seed: [], queueFile });
+    const get = t => db.prepare('SELECT active, source FROM contests WHERE title = ?').get(t);
+    assert.deepEqual(get('Admin Aus'), { active: 0, source: 'admin' });
+    assert.deepEqual(get('Normal'), { active: 1, source: 'queue' });
+    db.close();
+    fs.unlinkSync(queueFile);
+  });
+});

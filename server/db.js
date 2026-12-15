@@ -187,6 +187,13 @@ function createDb(dbPath, { queueFile = null, seed = SEED } = {}) {
   // only manages 'queue' rows.
   try {
     db.exec("ALTER TABLE contests ADD COLUMN source TEXT NOT NULL DEFAULT 'queue'");
+    // One-time, on the upgrade only: before the sync existed, the only thing that
+    // switched off a real entry with a future deadline was the admin panel.
+    // Keep those decisions, so the first sync does not bring them back online.
+    db.prepare(`
+      UPDATE contests SET source = 'admin'
+      WHERE is_real = 1 AND active = 0 AND deadline >= strftime('%Y-%m-%d','now')
+    `).run();
   } catch (_) { /* column already exists */ }
 
   // Result of the server-side link check, e.g. 'ok:200', 'dead:404', 'unknown:403'
