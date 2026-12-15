@@ -74,9 +74,8 @@ In der UI heißt `handy` → **Technik** (Mapping in `app.js` → `CATS`).
 - Keine Google-Fonts-Domains einbinden: CSP erlaubt nur `'self'` für Fonts (Datenschutz, keine IP-Übertragung an Google)
 
 ### Favoriten-Logik (renderFavorites in app.js)
-- Nur Einträge mit `is_real = 1` UND direkter URL (nicht `#`)
-- Prioritäts-Reihenfolge der Kategorien: `['handy', 'sport', 'haus', 'beauty', 'lebensmittel']`
-- Zeigt genau **3 Favoriten** (`.slice(0, 3)`)
+- Favoriten setzt der Admin von Hand (Stern im Admin-Panel, `is_favorite = 1`), **maximal 3** (Server prüft)
+- Nur Webseiten-Einträge: Instagram-Einträge können keine Favoriten sein (Server lehnt ab, kein Stern im Admin-Panel)
 - Blaues Highlight (kein Gold), Badge "★ Favorit"
 
 ---
@@ -101,7 +100,7 @@ Ein Eintrag darf in die Queue (`contests-queue.json`) NUR wenn er die Einfachhei
 | ✅ Direkte URL | Pfad zur spezifischen Gewinnspiel-Teilnahmeseite (siehe URL-Regeln unten) |
 | ✅ Seriös | Bekannter Veranstalter oder etabliertes Portal |
 | ❌ Kaufzwang | z.B. Los kaufen (Postcode Lotterie) → NICHT aufnehmen |
-| ❌ Pflichtmitgliedschaft | Bezahlte Mitgliedschaft erforderlich → NICHT aufnehmen |
+| ❌ Mitgliedschaft / Konto | Jede Mitgliedschaft oder jedes Kundenkonto erforderlich (auch kostenlos) → NICHT aufnehmen |
 | ❌ Drittanbieter-Aggregatoren | URL darf NICHT von einer fremden Gewinnspiel-Seite stammen — nur direkte URLs des Veranstalters |
 
 ### Geblockte Domains (Queue-Import)
@@ -236,12 +235,15 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
 **Verwaltung:** https://claude.ai/code/scheduled
 
 Der Agent:
-1. Recherchiert 5–10 neue kostenlose Gewinnspiele inkl. `draw_date` (Auslosungsdatum aus den TnBs) und `entry_type`
+1. Recherchiert **bis zu** 10 neue kostenlose Gewinnspiele (auch 0 ist ein gutes Ergebnis, wenn nichts die Kriterien erfüllt) inkl. `draw_date` (Auslosungsdatum aus den TnBs) und `entry_type`
    - **Nur Einträge, die die Einfachheit erfüllen** (s. Qualitätskriterien) – lieber 2 gute als 10 mittelmäßige; keine Mindestanzahl
    - **Keine Instagram-Einträge** – Instagram pflegt der Admin (Queue-Sync überspringt `instagram.com`-URLs)
    - Ab 1. Dezember gezielt Gewinnspiele mit Laufzeit bis Januar/Februar suchen (Adventskalender enden alle am 24.–26.12.)
 2. Prüft alle URLs in der Queue — für jede URL: WebFetch + Inhaltsprüfung nach den URL-Pflichtregeln (s.o.)
-3. Entfernt: abgelaufene, kostenpflichtige, defekte, generische/Homepage-URLs **und alle Einträge, die die Einfachheit verfehlen** (Konto, App, Quiz/Rätsel, Umfrage, Einsenden). Bestehende Einträge ohne `entry_type` beim nächsten Lauf prüfen: passt die Teilnahme → `entry_type` ergänzen, sonst entfernen.
+3. Entfernt: abgelaufene, kostenpflichtige, defekte, generische/Homepage-URLs **und alle Einträge, die die Einfachheit verfehlen** (Konto, App, Quiz/Rätsel, Umfrage, Einsenden). Bestehende Einträge ohne `entry_type` beim nächsten Lauf prüfen:
+   - Teilnahme eindeutig einfach → `entry_type` ergänzen
+   - Teilnahme **eindeutig nicht** einfach (Seite oder Snippet zeigt Konto/App/Quiz/Rätsel/Umfrage/Einsenden) → entfernen, Status ❌ NICHT EINFACH
+   - **Unklar** (z.B. 403 und das Snippet sagt nichts zur Teilnahme) → **behalten**, `entry_type` weglassen, im Bericht als „⚠️ Teilnahme unklar" listen. Nie auf Verdacht entfernen.
 4. Pusht `contests-queue.json` + `link-check-report.md` + **`agent-reports/YYYY-MM-DD.md`** (Pflicht, s.u.)
 5. Sendet Abschluss-Benachrichtigung via ntfy.sh (s. unten)
 
@@ -263,6 +265,8 @@ Der Agent:
 | ❌ NEWSLETTER-ONLY | URL ist reine Newsletter-Anmeldeseite ohne Gewinnspiel-Bezug | **ENTFERNEN** |
 | ❌ DEFEKT | URL gibt 404, ist abgelaufen oder Deadline überschritten | **ENTFERNEN** |
 | ❌ KOSTENPFLICHTIG | Kaufzwang oder Pflichtmitgliedschaft entdeckt | **ENTFERNEN** |
+| ❌ NICHT EINFACH | Teilnahme verlangt nachweislich Konto, App, Quiz/Rätsel, Umfrage oder Einsenden | **ENTFERNEN** |
+| ⚠️ Teilnahme unklar | Teilnahmeweg nicht prüfbar (z.B. 403 ohne aussagekräftiges Snippet) | Behalten, ohne `entry_type` |
 
 ---
 
