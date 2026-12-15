@@ -3,6 +3,7 @@
 const { Router } = require('express');
 const fs   = require('fs');
 const path = require('path');
+const { isHttpUrl } = require('../sync');
 
 const REPORTS_DIR = path.join(__dirname, '..', '..', 'agent-reports');
 
@@ -40,6 +41,13 @@ module.exports = function adminRouter(db) {
     };
   }
 
+  // Returns an error message when the body carries a non-http(s) link, else null.
+  function invalidUrl(body) {
+    const url = body.url;
+    if (!url || url === '#' || isHttpUrl(url)) return null;
+    return 'URL muss mit http:// oder https:// beginnen.';
+  }
+
   router.use(requireAdmin);
 
   // GET /api/admin/contests — list all (incl. inactive), sorted by priority
@@ -64,13 +72,16 @@ module.exports = function adminRouter(db) {
       return res.status(400).json({ error: 'title, cat, deadline, sponsor are required' });
     }
 
+    const urlError = invalidUrl(req.body);
+    if (urlError) return res.status(400).json({ error: urlError });
+
     if (req.body.is_favorite && activeFavCount() >= 3) {
       return res.status(400).json({ error: 'Maximal 3 Favoriten erlaubt.' });
     }
 
     const info = db.prepare(`
-      INSERT INTO contests (title, cat, value_eur, icon, deadline, sponsor, description, url, is_real, is_favorite, draw_date)
-      VALUES (@title, @cat, @value_eur, @icon, @deadline, @sponsor, @description, @url, @is_real, @is_favorite, @draw_date)
+      INSERT INTO contests (title, cat, value_eur, icon, deadline, sponsor, description, url, is_real, is_favorite, draw_date, source)
+      VALUES (@title, @cat, @value_eur, @icon, @deadline, @sponsor, @description, @url, @is_real, @is_favorite, @draw_date, 'admin')
     `).run({ title, cat, deadline, sponsor, ...normaliseContest(req.body) });
 
     res.status(201).json({ id: info.lastInsertRowid });
@@ -99,11 +110,15 @@ module.exports = function adminRouter(db) {
 
     const { title, cat, deadline, sponsor, active } = req.body;
 
+    const urlError = invalidUrl(req.body);
+    if (urlError) return res.status(400).json({ error: urlError });
+
     const info = db.prepare(`
       UPDATE contests
       SET title=@title, cat=@cat, value_eur=@value_eur, icon=@icon,
           deadline=@deadline, sponsor=@sponsor, description=@description,
-          url=@url, is_real=@is_real, active=@active, draw_date=@draw_date
+          url=@url, is_real=@is_real, active=@active, draw_date=@draw_date,
+          source='admin'
       WHERE id=@id
     `).run({
       id, title, cat, deadline, sponsor,
@@ -120,7 +135,8 @@ module.exports = function adminRouter(db) {
     const id = parseId(req.params);
     if (id === null) return res.status(400).json({ error: 'Invalid id' });
 
-    const info = db.prepare('UPDATE contests SET active = 0 WHERE id = ?').run(id);
+    // source='admin' keeps the queue sync from re-activating this row
+    const info = db.prepare("UPDATE contests SET active = 0, source = 'admin' WHERE id = ?").run(id);
     if (info.changes === 0) return res.status(404).json({ error: 'Not found' });
     res.json({ deactivated: id });
   });

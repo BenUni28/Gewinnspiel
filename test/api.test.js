@@ -279,3 +279,53 @@ describe('favorites max-3 rule', () => {
     assert.equal(patchRes.status, 200);
   });
 });
+
+// ── Admin: source tracking + URL validation ───────────────────────────────
+describe('admin source + url validation', () => {
+  const { syncQueue } = require('../server/sync');
+  let server, base, db;
+
+  before(() => {
+    db = createDb(':memory:', { seed: [] });
+    ({ server, base } = startServer(db));
+  });
+  after(() => stopServer(server));
+
+  const post = body => fetch(`${base}/api/admin/contests`, {
+    method: 'POST', headers: authHeaders(), body: JSON.stringify(body),
+  });
+
+  test("POST sets source='admin'", async () => {
+    const res = await post({ ...BASE_CONTEST, title: 'Admin Created' });
+    assert.equal(res.status, 201);
+    const { id } = await res.json();
+    assert.equal(db.prepare('SELECT source FROM contests WHERE id = ?').get(id).source, 'admin');
+  });
+
+  test('POST rejects javascript: url with 400', async () => {
+    const res = await post({ ...BASE_CONTEST, title: 'Evil Post', url: 'javascript:alert(1)' });
+    assert.equal(res.status, 400);
+  });
+
+  test('PUT rejects javascript: url with 400', async () => {
+    const { id } = await (await post({ ...BASE_CONTEST, title: 'To Edit' })).json();
+    const res = await fetch(`${base}/api/admin/contests/${id}`, {
+      method: 'PUT', headers: authHeaders(),
+      body: JSON.stringify({ ...BASE_CONTEST, title: 'To Edit', url: 'javascript:alert(1)' }),
+    });
+    assert.equal(res.status, 400);
+  });
+
+  test('DELETE of a queue entry survives re-sync', async () => {
+    const queue = [{ ...BASE_CONTEST, title: 'Queue Then Admin Off' }];
+    const today = new Date().toISOString().split('T')[0];
+    syncQueue(db, queue, { today });
+    const { id } = db.prepare('SELECT id FROM contests WHERE title = ?').get('Queue Then Admin Off');
+
+    const del = await fetch(`${base}/api/admin/contests/${id}`, { method: 'DELETE', headers: authHeaders() });
+    assert.equal(del.status, 200);
+
+    syncQueue(db, queue, { today });
+    assert.equal(db.prepare('SELECT active FROM contests WHERE id = ?').get(id).active, 0);
+  });
+});
