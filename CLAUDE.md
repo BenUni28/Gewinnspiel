@@ -37,6 +37,7 @@ Die Seite ist kostenlos, werbefrei und ohne Registrierung nutzbar.
 │   ├── app.js                 ← Frontend-Logik (Karten, Favoriten, Filter)
 │   ├── admin.html / admin.js  ← Admin-Panel (passwortgeschützt)
 │   ├── js/escape.js           ← esc()/safeUrl() – PFLICHT für jeden dynamischen Wert in innerHTML
+│   ├── js/instagram.js        ← Instagram-Rubrik: Schritt-Labels, Trennung web/instagram
 │   ├── js/theme-init.js       ← Theme vor dem ersten Paint (CSP verbietet Inline-Skripte)
 │   └── fonts/                 ← selbst gehostete Schriften (fonts.css + WOFF2)
 ├── server/
@@ -44,7 +45,8 @@ Die Seite ist kostenlos, werbefrei und ohne Registrierung nutzbar.
 │   ├── app.js                 ← Express-App, CSP, Rate-Limiting, trust proxy
 │   ├── db.js                  ← SQLite-Setup, Migrationen, Seed, ruft Queue-Sync beim Start
 │   ├── sync.js                ← Queue-Sync (einfügen / aktualisieren / deaktivieren), isHttpUrl
-│   ├── linkcheck.js           ← Täglicher serverseitiger Link-Check
+│   ├── linkcheck.js           ← Täglicher serverseitiger Link-Check (nur platform='web')
+│   ├── instagram.js           ← Validierung Instagram-Einträge (Beitrags-URL, Account, Schritte)
 │   └── routes/
 │       ├── contests.js        ← GET /api/contests (Filter: cat, q, active)
 │       └── admin.js           ← Admin-API (Passwort aus .env: ADMIN_PASSWORD)
@@ -81,7 +83,15 @@ In der UI heißt `handy` → **Technik** (Mapping in `app.js` → `CATS`).
 
 ## Gewinnspiel-Qualitätskriterien
 
-Ein Eintrag darf in die Queue (`contests-queue.json`) NUR wenn:
+> **Grundsatz: Lieber wenige Einträge mit Qualität als viele.** Ein Eintrag, der ein Kriterium verfehlt, kommt nicht auf die Seite – auch wenn die Liste dadurch kurz wird.
+
+### Einfachheit (Pflicht für jeden Webseiten-Eintrag)
+- Teilnahme in **unter 1 Minute**: ein Formular ausfüllen oder nur die E-Mail-Adresse angeben
+- **Kein Konto**, keine Registrierung mit Passwort, keine Mitgliedschaft (auch keine kostenlose)
+- **Keine App**, **kein Quiz/Rätsel/Sudoku**, **keine Umfrage/Studie**, kein Foto-/Text-Einsenden, kein Kassenbon
+- Gewinn ist **konkret benannt**
+
+Ein Eintrag darf in die Queue (`contests-queue.json`) NUR wenn er die Einfachheit erfüllt UND:
 
 | Kriterium | Details |
 |-----------|---------|
@@ -185,7 +195,7 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
   "url":         "https://…",
   "is_real":     1,                // 1 = echtes Gewinnspiel, 0 = Demo
   "value_eur":   999,              // Gewinnwert in €, null wenn nicht angegeben
-  "entry_type":  "formular"        // optional: formular|newsletter|konto|quiz|social – Art der Teilnahme (Anzeige ab Phase 2, ab sofort pflegen)
+  "entry_type":  "formular"        // PFLICHT: formular|newsletter – alles andere ist nicht einfach genug und kommt nicht in die Queue
 }
 ```
 
@@ -227,11 +237,11 @@ Wenn für ein Gewinnspiel keine spezifische Unterseite existiert (nur Startseite
 
 Der Agent:
 1. Recherchiert 5–10 neue kostenlose Gewinnspiele inkl. `draw_date` (Auslosungsdatum aus den TnBs) und `entry_type`
-   - **Ziel: mindestens 25 aktive Einträge, davon mindestens 10 mit Deadline mehr als 30 Tage in der Zukunft**
-   - Kategorien mit weniger als 3 aktiven Einträgen bei der Recherche bevorzugen
+   - **Nur Einträge, die die Einfachheit erfüllen** (s. Qualitätskriterien) – lieber 2 gute als 10 mittelmäßige; keine Mindestanzahl
+   - **Keine Instagram-Einträge** – Instagram pflegt der Admin (Queue-Sync überspringt `instagram.com`-URLs)
    - Ab 1. Dezember gezielt Gewinnspiele mit Laufzeit bis Januar/Februar suchen (Adventskalender enden alle am 24.–26.12.)
 2. Prüft alle URLs in der Queue — für jede URL: WebFetch + Inhaltsprüfung nach den URL-Pflichtregeln (s.o.)
-3. Entfernt: abgelaufene, kostenpflichtige, defekte, und generische/Homepage-URLs
+3. Entfernt: abgelaufene, kostenpflichtige, defekte, generische/Homepage-URLs **und alle Einträge, die die Einfachheit verfehlen** (Konto, App, Quiz/Rätsel, Umfrage, Einsenden). Bestehende Einträge ohne `entry_type` beim nächsten Lauf prüfen: passt die Teilnahme → `entry_type` ergänzen, sonst entfernen.
 4. Pusht `contests-queue.json` + `link-check-report.md` + **`agent-reports/YYYY-MM-DD.md`** (Pflicht, s.u.)
 5. Sendet Abschluss-Benachrichtigung via ntfy.sh (s. unten)
 
@@ -273,6 +283,20 @@ Body (einzeilig):
 ```
 
 Der Agent ersetzt `X` mit den tatsächlichen Zahlen aus dem Lauf.
+
+---
+
+## Instagram-Rubrik
+
+Eigene Rubrik „📸 Instagram · in Sekunden dabei" auf der Startseite. Einträge kommen **nur über das Admin-Panel** (Karte „📸 Instagram-Gewinnspiel"), nie über die Queue.
+
+Aufnahme nur, wenn:
+- Account **verifiziert** (blauer Haken) und von einer bekannten Marke/einem Händler
+- Teilnahme nur **folgen / liken / kommentieren**, höchstens **1 Person markieren**
+- Gewinn und Teilnahmeschluss stehen im Beitrag
+- kein DM-Kontakt, kein externer Link
+
+Technik: `platform = 'instagram'`, `ig_account`, `steps` (JSON: `follow|like|comment|tag1`); Endpunkt `POST /api/admin/contests/instagram` (`server/instagram.js` validiert). Link-Check prüft Instagram-Einträge nicht. Sie erscheinen nicht in der Hauptliste und nicht als Favoriten.
 
 ---
 
