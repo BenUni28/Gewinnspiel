@@ -1,6 +1,7 @@
 'use strict';
 
 const { Router } = require('express');
+const { parseSteps } = require('../instagram');
 
 module.exports = function contestsRouter(db) {
   const router = Router();
@@ -13,7 +14,8 @@ module.exports = function contestsRouter(db) {
     // Active contests (with category + search filters)
     let activeSql = `
       SELECT id, title, cat, value_eur, icon, deadline,
-             sponsor, description, url, is_real, is_favorite, draw_date, created_at
+             sponsor, description, url, is_real, is_favorite, draw_date, created_at,
+             platform, ig_account, steps
       FROM contests
       WHERE active = 1 AND is_real = 1 AND deadline >= ?
     `;
@@ -33,7 +35,8 @@ module.exports = function contestsRouter(db) {
     // Recently expired (last 30 days, no filters — always shown regardless of search/cat)
     const expiredSql = `
       SELECT id, title, cat, value_eur, icon, deadline,
-             sponsor, description, url, is_real, is_favorite, draw_date, created_at
+             sponsor, description, url, is_real, is_favorite, draw_date, created_at,
+             platform, ig_account, steps
       FROM contests
       WHERE is_real = 1
         AND deadline >= ?
@@ -41,9 +44,10 @@ module.exports = function contestsRouter(db) {
       ORDER BY deadline DESC
     `;
 
+    const withSteps = rows => rows.map(r => ({ ...r, steps: parseSteps(r.steps) }));
     res.json({
-      active:  db.prepare(activeSql).all(...activeParams),
-      expired: db.prepare(expiredSql).all(monthAgo, today),
+      active:  withSteps(db.prepare(activeSql).all(...activeParams)),
+      expired: withSteps(db.prepare(expiredSql).all(monthAgo, today)),
     });
   });
 

@@ -95,6 +95,13 @@ describe('syncQueue', () => {
     assert.equal(res.skipped, 1);
   });
 
+  test('skips instagram urls from the queue', () => {
+    const db = freshDb();
+    const res = syncQueue(db, [{ ...ENTRY, url: 'https://www.instagram.com/p/X/' }], OPTS);
+    assert.equal(row(db, ENTRY.title), undefined);
+    assert.equal(res.skipped, 1);
+  });
+
   test('first occurrence wins for duplicate titles in queue', () => {
     const db = freshDb();
     syncQueue(db, [ENTRY, { ...ENTRY, url: 'https://example.com/zweite' }], OPTS);

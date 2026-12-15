@@ -1,5 +1,7 @@
 'use strict';
 
+const { isInstagramUrl } = require('./instagram');
+
 // Domains blocked because they aggregate third-party contests rather than
 // linking directly to the contest organiser's own website.
 const BLOCKED_URL_PREFIXES = [
@@ -66,7 +68,9 @@ function syncQueue(db, queue, { today }) {
     for (const item of queue) {
       if (!item || !item.title || !item.cat || !ISO_DATE.test(item.deadline || '')) { stats.skipped++; continue; }
       if (seen.has(item.title)) continue;
-      if (item.url && (!isHttpUrl(item.url) || BLOCKED_URL_PREFIXES.some(p => item.url.startsWith(p)))) {
+      // Instagram giveaways are curated by the admin only, never via the queue
+      if (item.url && (!isHttpUrl(item.url) || isInstagramUrl(item.url) ||
+                       BLOCKED_URL_PREFIXES.some(p => item.url.startsWith(p)))) {
         stats.skipped++;
         continue;
       }

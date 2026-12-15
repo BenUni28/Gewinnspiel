@@ -72,7 +72,8 @@ async function probe(url, fetchImpl, timeoutMs) {
  * @returns {Promise<{ checked: number, ok: number, suspect: number, dead: number, unknown: number }>}
  */
 async function runLinkCheck(db, { fetchImpl = fetch, concurrency = 5, timeoutMs = 10000 } = {}) {
-  const rows = db.prepare('SELECT id, url, check_status FROM contests WHERE active = 1 AND is_real = 1').all()
+  // Instagram answers unreliably without login, so only web pages are probed
+  const rows = db.prepare("SELECT id, url, check_status FROM contests WHERE active = 1 AND is_real = 1 AND platform = 'web'").all()
     .filter(r => isHttpUrl(r.url));
   const save = db.prepare(`
     UPDATE contests

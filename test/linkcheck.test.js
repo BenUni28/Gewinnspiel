@@ -110,6 +110,16 @@ describe('runLinkCheck', () => {
     assert.deepEqual(row(db, 'Netzfehler'), { active: 1, check_status: 'unknown:error' });
   });
 
+  test('does not probe instagram entries', async () => {
+    const db = dbWith([{ ...BASE, title: 'Web', url: 'https://w.de/x' }]);
+    db.prepare(`INSERT INTO contests (title, cat, deadline, sponsor, url, is_real, platform, source)
+                VALUES ('IG', 'reise', '2099-12-31', '@a', 'https://www.instagram.com/p/X/', 1, 'instagram', 'admin')`).run();
+    const called = [];
+    await runLinkCheck(db, { fetchImpl: async url => { called.push(url); return fakeResponse(200); } });
+    assert.deepEqual(called, ['https://w.de/x']);
+    assert.equal(row(db, 'IG').check_status, null);
+  });
+
   test('sync keeps link-check deactivation', async () => {
     const queue = [{ ...BASE, title: 'Bleibt aus', url: 'https://d.de/x' }];
     const db = dbWith(queue);

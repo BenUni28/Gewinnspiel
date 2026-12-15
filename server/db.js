@@ -201,6 +201,15 @@ function createDb(dbPath, { queueFile = null, seed = SEED } = {}) {
     db.exec('ALTER TABLE contests ADD COLUMN check_status TEXT');
   } catch (_) { /* column already exists */ }
 
+  // Instagram section: 'web' | 'instagram', account handle, JSON list of steps
+  for (const ddl of [
+    "ALTER TABLE contests ADD COLUMN platform TEXT NOT NULL DEFAULT 'web'",
+    'ALTER TABLE contests ADD COLUMN ig_account TEXT',
+    'ALTER TABLE contests ADD COLUMN steps TEXT',
+  ]) {
+    try { db.exec(ddl); } catch (_) { /* column already exists */ }
+  }
+
   const INSERT_STMT = db.prepare(`
     INSERT INTO contests (title, cat, value_eur, icon, deadline, sponsor, description, url, is_real, is_favorite, draw_date)
     VALUES (@title, @cat, @value_eur, @icon, @deadline, @sponsor, @description, @url, @is_real, @is_favorite, @draw_date)

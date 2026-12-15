@@ -4,6 +4,7 @@ const { Router } = require('express');
 const fs   = require('fs');
 const path = require('path');
 const { isHttpUrl } = require('../sync');
+const { validateInstagramContest } = require('../instagram');
 
 const REPORTS_DIR = path.join(__dirname, '..', '..', 'agent-reports');
 
@@ -83,6 +84,22 @@ module.exports = function adminRouter(db) {
       INSERT INTO contests (title, cat, value_eur, icon, deadline, sponsor, description, url, is_real, is_favorite, draw_date, source)
       VALUES (@title, @cat, @value_eur, @icon, @deadline, @sponsor, @description, @url, @is_real, @is_favorite, @draw_date, 'admin')
     `).run({ title, cat, deadline, sponsor, ...normaliseContest(req.body) });
+
+    res.status(201).json({ id: info.lastInsertRowid });
+  });
+
+  // POST /api/admin/contests/instagram — quick add for a verified Instagram giveaway
+  router.post('/contests/instagram', (req, res) => {
+    const result = validateInstagramContest(req.body);
+    if (result.error) return res.status(400).json({ error: result.error });
+    const v = result.value;
+
+    const info = db.prepare(`
+      INSERT INTO contests (title, cat, value_eur, icon, deadline, sponsor, description, url,
+                            is_real, is_favorite, platform, ig_account, steps, source)
+      VALUES (@title, @cat, @value_eur, '📸', @deadline, @sponsor, '', @url,
+              1, 0, 'instagram', @ig_account, @steps, 'admin')
+    `).run({ ...v, sponsor: '@' + v.ig_account, steps: JSON.stringify(v.steps) });
 
     res.status(201).json({ id: info.lastInsertRowid });
   });
