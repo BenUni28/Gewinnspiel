@@ -51,6 +51,41 @@ async function addContest() {
   }
 }
 
+const IG_STEP_KEYS = ['follow', 'like', 'comment', 'tag1'];
+const IG_STEP_DEFAULTS = { follow: false, like: true, comment: true, tag1: false };
+
+function resetInstagramForm() {
+  ['ig-url', 'ig-account', 'ig-title', 'ig-deadline', 'ig-value'].forEach(id => { $(id).value = ''; });
+  IG_STEP_KEYS.forEach(k => { $('ig-step-' + k).checked = IG_STEP_DEFAULTS[k]; });
+  $('ig-verified').checked = false;
+}
+
+async function addInstagramContest() {
+  const body = {
+    url:       $('ig-url').value.trim(),
+    account:   $('ig-account').value,
+    title:     $('ig-title').value,
+    cat:       $('ig-cat').value,
+    deadline:  $('ig-deadline').value,
+    value_eur: $('ig-value').value === '' ? null : Number($('ig-value').value),
+    steps:     IG_STEP_KEYS.filter(k => $('ig-step-' + k).checked),
+    verified:  $('ig-verified').checked,
+  };
+  try {
+    const res = await fetch('/api/admin/contests/instagram', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getKey() },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.status);
+    showMsg('ig-msg', '✓ Instagram-Gewinnspiel erstellt (ID ' + data.id + ')', true);
+    resetInstagramForm();
+  } catch (e) {
+    showMsg('ig-msg', '✗ ' + e.message, false);
+  }
+}
+
 async function toggleFavorite(id, currentlyFav, btn) {
   const newVal = currentlyFav ? 0 : 1;
   btn.disabled = true;
@@ -245,6 +280,8 @@ function setupCollapsible(toggleId, cardId) {
 }
 
 setupCollapsible('add-card-toggle',     'add-card');
+setupCollapsible('ig-card-toggle',      'ig-card');
+$('btn-ig-add').addEventListener('click', addInstagramContest);
 setupCollapsible('reports-card-toggle', 'reports-card');
 setupCollapsible('list-card-toggle',    'list-card');
 

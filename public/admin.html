@@ -91,6 +91,9 @@
          border-bottom: 1px solid var(--border); }
     td { padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
     tr:hover td { background: var(--surface-h); }
+    .ig-steps { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 6px; }
+    .ig-step { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer; margin: 0; }
+    .ig-step input { width: auto; accent-color: var(--accent); }
     .badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 20px; font-weight: 600; }
     .badge-real { background: rgba(104,211,145,0.15); color: var(--green); border: 1px solid rgba(104,211,145,0.3); }
     .badge-demo { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
@@ -302,6 +305,77 @@
           Hinzufügen
         </button>
         <div class="msg" id="add-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instagram quick add (collapsible) -->
+  <div class="card collapsed" id="ig-card">
+    <div class="card-header" id="ig-card-toggle">
+      <h2>📸 Instagram-Gewinnspiel</h2>
+      <svg class="card-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="card-collapsible">
+      <div class="card-collapsible-inner">
+        <p style="color:var(--muted);font-size:0.8rem;margin-top:12px">Nur verifizierte Marken-Accounts · Teilnahme nur folgen/liken/kommentieren · höchstens 1 Person markieren · kein DM, kein externer Link.</p>
+
+        <label>Beitrags-Link *</label>
+        <input id="ig-url" type="url" placeholder="https://www.instagram.com/p/…" />
+
+        <div class="grid-2">
+          <div>
+            <label>Account *</label>
+            <input id="ig-account" type="text" placeholder="@mediamarkt_de" />
+          </div>
+          <div>
+            <label>Teilnahmeschluss *</label>
+            <input id="ig-deadline" type="date" />
+          </div>
+        </div>
+
+        <label>Gewinn *</label>
+        <input id="ig-title" type="text" placeholder="z.B. Sony WH-1000XM6 gewinnen" />
+
+        <div class="grid-2">
+          <div>
+            <label>Kategorie *</label>
+            <select id="ig-cat">
+              <option value="reise">Reise</option>
+              <option value="bargeld">Bargeld</option>
+              <option value="auto">Auto</option>
+              <option value="handy" selected>Technik</option>
+              <option value="gutschein">Gutschein</option>
+              <option value="sport">Sport</option>
+              <option value="mode">Mode</option>
+              <option value="haus">Haus</option>
+              <option value="beauty">Beauty</option>
+              <option value="lebensmittel">Lebensmittel</option>
+            </select>
+          </div>
+          <div>
+            <label>Wert in € <span style="color:var(--muted);font-size:0.75rem">(optional)</span></label>
+            <input id="ig-value" type="number" min="0" step="1" />
+          </div>
+        </div>
+
+        <label>Teilnahme-Schritte *</label>
+        <div class="ig-steps">
+          <label class="ig-step"><input type="checkbox" id="ig-step-follow" /> ➕ Folgen</label>
+          <label class="ig-step"><input type="checkbox" id="ig-step-like" checked /> ❤ Liken</label>
+          <label class="ig-step"><input type="checkbox" id="ig-step-comment" checked /> 💬 Kommentieren</label>
+          <label class="ig-step"><input type="checkbox" id="ig-step-tag1" /> 👤 1 Person markieren</label>
+        </div>
+
+        <label style="margin-top:16px;display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="ig-verified" style="width:auto;accent-color:var(--accent);" />
+          Account ist verifiziert (blauer Haken geprüft) *
+        </label>
+
+        <button class="btn btn-primary" id="btn-ig-add">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Instagram-Gewinnspiel hinzufügen
+        </button>
+        <div class="msg" id="ig-msg"></div>
       </div>
     </div>
   </div>
