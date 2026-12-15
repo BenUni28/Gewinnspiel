@@ -16,7 +16,7 @@ Die Seite ist kostenlos, werbefrei und ohne Registrierung nutzbar.
 
 | Schicht     | Technologie                                      |
 |-------------|--------------------------------------------------|
-| Backend     | Node.js 20+, Express 4, better-sqlite3           |
+| Backend     | Node.js 22+, Express 4, better-sqlite3           |
 | Sicherheit  | Helmet (CSP), express-rate-limit, trust proxy 1  |
 | Datenbank   | SQLite (`data/contests.db`)                      |
 | Frontend    | Vanilla JS + CSS (kein Framework), Space Grotesk |
