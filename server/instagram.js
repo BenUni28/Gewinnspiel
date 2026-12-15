@@ -5,7 +5,8 @@
 
 const IG_STEPS = ['follow', 'like', 'comment', 'tag1'];
 
-const POST_URL = /^https:\/\/(www\.)?instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+\/?(\?[^#]*)?$/;
+// /p/<id>, /reel/<id>, /tv/<id>, optionally prefixed by the account: /<account>/p/<id>
+const POST_URL = /^https:\/\/(www\.)?instagram\.com\/([A-Za-z0-9._]{1,30}\/)?(p|reel|tv)\/[A-Za-z0-9_-]+\/?(\?[^#]*)?$/;
 const HANDLE   = /^[A-Za-z0-9._]{1,30}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

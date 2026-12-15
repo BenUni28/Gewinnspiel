@@ -184,7 +184,7 @@ async function loadContests() {
     tbody.innerHTML = list.map(c => {
       const isFav = !!c.is_favorite;
       const canFav = isFav || favCount < 3;
-      const favBtn = c.active
+      const favBtn = c.active && c.platform !== 'instagram'
         ? `<button class="fav-btn${isFav ? ' fav-on' : ''}" data-id="${c.id}" data-fav="${isFav ? 1 : 0}" ${!canFav ? 'disabled title="Max. 3 Favoriten"' : ''}>
             ${isFav ? '★' : '☆'}
            </button>`

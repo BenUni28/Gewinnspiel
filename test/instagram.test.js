@@ -128,3 +128,57 @@ describe('POST /api/admin/contests/instagram', () => {
     assert.deepEqual(row.steps, []);
   });
 });
+
+describe('instagram rows in the generic admin routes', () => {
+  let server, base, db, igId;
+
+  before(async () => {
+    process.env.ADMIN_KEY = ADMIN_KEY;
+    db = createDb(':memory:', { seed: [] });
+    server = createApp(db).listen(0);
+    base = `http://localhost:${server.address().port}`;
+    const res = await fetch(`${base}/api/admin/contests/instagram`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ADMIN_KEY}` },
+      body: JSON.stringify({
+        url: 'https://www.instagram.com/p/EDIT1/', account: 'brand', title: 'IG Edit',
+        cat: 'handy', deadline: '2099-12-31', steps: ['like'], verified: true,
+      }),
+    });
+    igId = (await res.json()).id;
+  });
+  after(() => new Promise(r => server.close(r)));
+
+  const auth = { 'Content-Type': 'application/json', Authorization: `Bearer ${ADMIN_KEY}` };
+  const put = url => fetch(`${base}/api/admin/contests/${igId}`, {
+    method: 'PUT', headers: auth,
+    body: JSON.stringify({ title: 'IG Edit', cat: 'handy', deadline: '2099-12-31', sponsor: '@brand', url, is_real: 1, active: 1 }),
+  });
+
+  test('PUT rejects a profile link for an instagram row', async () => {
+    const res = await put('https://www.instagram.com/brand/');
+    assert.equal(res.status, 400);
+    assert.equal(db.prepare('SELECT url FROM contests WHERE id = ?').get(igId).url, 'https://www.instagram.com/p/EDIT1/');
+  });
+
+  test('PUT keeps a valid post link for an instagram row', async () => {
+    const res = await put('https://www.instagram.com/p/EDIT2/');
+    assert.equal(res.status, 200);
+  });
+
+  test('instagram rows cannot be favorites', async () => {
+    const res = await fetch(`${base}/api/admin/contests/${igId}/favorite`, {
+      method: 'PATCH', headers: auth, body: JSON.stringify({ is_favorite: 1 }),
+    });
+    assert.equal(res.status, 400);
+    assert.equal(db.prepare('SELECT is_favorite FROM contests WHERE id = ?').get(igId).is_favorite, 0);
+  });
+});
+
+describe('isInstagramPostUrl – other share formats', () => {
+  test('accepts post links that include the account and tv links', () => {
+    assert.equal(isInstagramPostUrl('https://www.instagram.com/mediamarkt_de/p/DAbc123/'), true);
+    assert.equal(isInstagramPostUrl('https://www.instagram.com/mediamarkt_de/reel/DAbc123/'), true);
+    assert.equal(isInstagramPostUrl('https://www.instagram.com/tv/DAbc123/'), true);
+  });
+});

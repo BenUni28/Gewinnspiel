@@ -4,7 +4,7 @@ const { Router } = require('express');
 const fs   = require('fs');
 const path = require('path');
 const { isHttpUrl } = require('../sync');
-const { validateInstagramContest } = require('../instagram');
+const { validateInstagramContest, isInstagramPostUrl } = require('../instagram');
 
 const REPORTS_DIR = path.join(__dirname, '..', '..', 'agent-reports');
 
@@ -48,6 +48,9 @@ module.exports = function adminRouter(db) {
     if (!url || url === '#' || isHttpUrl(url)) return null;
     return 'URL muss mit http:// oder https:// beginnen.';
   }
+
+  const platformOf = id =>
+    (db.prepare('SELECT platform FROM contests WHERE id = ?').get(id) || {}).platform;
 
   router.use(requireAdmin);
 
@@ -111,6 +114,11 @@ module.exports = function adminRouter(db) {
 
     const { is_favorite } = req.body;
 
+    // Instagram giveaways have their own section and never show as favorites
+    if (is_favorite && platformOf(id) === 'instagram') {
+      return res.status(400).json({ error: 'Instagram-Gewinnspiele können keine Favoriten sein.' });
+    }
+
     if (is_favorite && activeFavCount() >= 3) {
       return res.status(400).json({ error: 'Maximal 3 Favoriten erlaubt.' });
     }
@@ -129,6 +137,9 @@ module.exports = function adminRouter(db) {
 
     const urlError = invalidUrl(req.body);
     if (urlError) return res.status(400).json({ error: urlError });
+    if (platformOf(id) === 'instagram' && !isInstagramPostUrl(req.body.url)) {
+      return res.status(400).json({ error: 'Bitte den Link zu einem Instagram-Beitrag oder Reel angeben.' });
+    }
 
     const info = db.prepare(`
       UPDATE contests
