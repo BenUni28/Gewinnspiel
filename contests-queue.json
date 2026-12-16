@@ -8,7 +8,8 @@
     "sponsor": "Wüstenrot Bausparkasse",
     "description": "Teilnahmeformular ausfüllen und 2× Apple iPhone 17 Pro oder 2× Samsung Galaxy S25 Ultra gewinnen. Kostenlos, kein Kauf oder Vertrag erforderlich.",
     "url": "https://cloud.info.wuestenrot.de/spiel-2026",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "schuhe.de: Monatlich ein Paar Schuhe bis 150 € gewinnen",
@@ -33,17 +34,6 @@
     "is_real": 1
   },
   {
-    "title": "Steuertipps 50 Jahre: 3.000 € Reisegutschein & Samsung Preise gewinnen",
-    "cat": "reise",
-    "value_eur": 3000,
-    "deadline": "2026-12-31",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "Steuertipps.de / Haufe Group",
-    "description": "Zum 50. Jubiläum verlost steuertipps.de einen Reisegutschein im Wert von 3.000 € sowie Samsung Preise. Kostenlose Teilnahme per Online-Formular, kein Kauf erforderlich.",
-    "url": "https://www.steuertipps.de/50jahre",
-    "is_real": 1
-  },
-  {
     "title": "Mein Grundeinkommen: Monatlich 1.000 € für ein Jahr gewinnen",
     "cat": "bargeld",
     "value_eur": 12000,
@@ -55,28 +45,6 @@
     "is_real": 1
   },
   {
-    "title": "Europa-Park Umfrage: Erlebnisaufenthalt für 4 Personen gewinnen",
-    "cat": "reise",
-    "value_eur": 600,
-    "deadline": "2027-01-19",
-    "draw_date": "20.01.2027",
-    "sponsor": "Europa-Park GmbH & Co. Mack KG",
-    "description": "Kurze Umfrage ausfüllen und einen Erlebnisaufenthalt für 4 Personen gewinnen – 1 Übernachtung im Erlebnishotel inkl. Frühstück und je einem Tagesticket für Europa-Park. Kostenlos, kein Kauf erforderlich.",
-    "url": "https://www.europapark.de/de/freizeitpark/europa-park-umfrage",
-    "is_real": 1
-  },
-  {
-    "title": "dm Glückskind × babylove: Monatlich Familienurlaub in Original Kinderhotels Europa gewinnen",
-    "cat": "reise",
-    "value_eur": 600,
-    "deadline": "2027-06-30",
-    "draw_date": "monatlich",
-    "sponsor": "dm / babylove",
-    "description": "Jeden Monat einen Familienurlaub (2 Nächte) für 2 Erwachsene und 2 Kinder in den Original Kinderhotels Europa gewinnen. Kostenlose Teilnahme im dm Glückskind-Programm, kein Kauf erforderlich.",
-    "url": "https://www.dm.de/glueckskind/gewinnspiele-und-produkttests/glueckskind-gewinnspiel-babylove-1889054",
-    "is_real": 1
-  },
-  {
     "title": "Europa-Park Rulantica: Aufenthalt im Hotel Krønasår + 10 × 2 Tagestickets gewinnen",
     "cat": "reise",
     "value_eur": null,
@@ -85,7 +53,8 @@
     "sponsor": "Europa-Park GmbH & Co. Mack KG",
     "description": "Gewinnspielfrage zur Rulantica beantworten und einen Aufenthalt für 4 Personen im Hotel Krønasår oder 1 von 10 × 2 Rulantica-Tagestickets gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
     "url": "https://www.europapark.de/de/rulantica/grosses-rulantica-gewinnspiel",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "Schauinsland-Reisen Adventskalender 2026: Täglich Hotelgutscheine & Reisepreise gewinnen",
@@ -96,29 +65,8 @@
     "sponsor": "Schauinsland-Reisen",
     "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und Hotelgutscheine sowie Reisepreise aus aller Welt gewinnen. Kostenlose Teilnahme per Newsletter-Anmeldung, kein Kauf erforderlich. Start: 01.12.2026.",
     "url": "https://www.schauinsland-reisen.de/gewinnspiele/adventskalender",
-    "is_real": 1
-  },
-  {
-    "title": "Jägermeister Club: Monatliches Gewinnspiel – exklusive Preise gewinnen",
-    "cat": "lebensmittel",
-    "value_eur": null,
-    "deadline": "2026-12-31",
-    "draw_date": "monatlich am Monatsende",
-    "sponsor": "Mast-Jägermeister SE",
-    "description": "Kostenlos im Jägermeister Club registrieren und monatlich an exklusiven Verlosungen teilnehmen – z. B. limitierte Brand-Items, Tickets und Kühllösungen. Eine Teilnahme pro Person pro Monat.",
-    "url": "https://de.jagermeister.com/club/monatliches-gewinnspiel",
-    "is_real": 1
-  },
-  {
-    "title": "dm Online Adventskalender 2026: Täglich Gewinne und dm-Gutscheine",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "dm-drogerie markt GmbH & Co. KG",
-    "description": "Täglich ab dem 1. Dezember ein Türchen öffnen und dm-Produkte, Gutscheine und Überraschungen gewinnen. Kostenlose Teilnahme auf dm.de oder in der dm App, 18+, Wohnsitz Deutschland.",
-    "url": "https://www.dm.de/neu/gewinnspiele/online-adventskalender",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "t-online Online-Adventskalender 2026: Täglich Preise gewinnen",
@@ -173,7 +121,8 @@
     "sponsor": "urlaubsguru (HolidayPirates GmbH)",
     "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und eine Reise für 2 Personen gewinnen. Kostenlose Teilnahme per E-Mail-Anmeldung, kein Kauf erforderlich. Jedes Türchen gilt nur am jeweiligen Tag.",
     "url": "https://www.urlaubsguru.de/adventskalender",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "AIDA Online-Adventskalender 2026: Täglich AIDA-Gutscheine gewinnen",
@@ -184,7 +133,8 @@
     "sponsor": "AIDA Cruises",
     "description": "Täglich ab dem 1. Dezember ein Türchen öffnen und AIDA-Gutscheine im Wert von bis zu 3.000 € gewinnen. Kostenlose Teilnahme per Newsletter-Anmeldung, kein Kauf erforderlich.",
     "url": "https://www.aida.de/adventskalender",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "auto motor und sport Adventskalender 2026: Täglich Auto-Preise gewinnen",
@@ -198,17 +148,6 @@
     "is_real": 1
   },
   {
-    "title": "Rossmann Online-Adventskalender 2026: Täglich Beauty-Preise gewinnen",
-    "cat": "beauty",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "ROSSMANN GmbH",
-    "description": "Täglich ab dem 1. Dezember in der kostenlosen Rossmann-App ein Türchen öffnen und Beauty-Produkte, Sachpreise und Gutscheine gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.rossmann.de/de/online-adventskalender",
-    "is_real": 1
-  },
-  {
     "title": "Lidl Weihnachtsgewinnspiel 2026: BMW X3 20 xDrive (50.000 €) gewinnen",
     "cat": "auto",
     "value_eur": 50000,
@@ -217,7 +156,8 @@
     "sponsor": "Lidl Stiftung & Co. KG",
     "description": "E-Mail eintragen und BMW X3 20 xDrive (ca. 50.000 €) gewinnen. Kein Kaufzwang, keine Lidl-Kundschaft nötig. Aktionszeitraum 02.11.–26.12.2026.",
     "url": "https://www.lidl.de/weihnachtsgewinnspiel",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "nextpit Adventskalender 2026: Täglich Tech-Preise über 14.000 € Gesamtwert gewinnen",
@@ -228,7 +168,8 @@
     "sponsor": "nextpit / inside digital (Motor Presse Stuttgart)",
     "description": "Ab 1. Dezember täglich ein Türchen öffnen und Tech-Preise gewinnen – Smartphones, Tablets, Gadgets. Kostenlose Newsletter-Anmeldung genügt zur Teilnahme. Gesamtwert der Preise über 14.000 €.",
     "url": "https://www.nextpit.de/adventskalender",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "connect.de Online Adventskalender 2026: Täglich Tech-Preise + 10-tägige TUI Kreuzfahrt",
@@ -250,18 +191,8 @@
     "sponsor": "REWE Group",
     "description": "REWE-Newsletter abonnieren und täglich ab 1. Dezember ein Türchen öffnen. Hinter jedem Türchen ein Tagespreis, hinter dem letzten Türchen am 24. Dezember ein besonderer Hauptgewinn. Kostenlose Teilnahme.",
     "url": "https://www.rewe.de/aktionen/gewinnspiele/nl-adventskalender",
-    "is_real": 1
-  },
-  {
-    "title": "BIGbalance Health: Smartwatch der 12. Gen. + 10× BLACKROLL-Kurs gewinnen",
-    "cat": "handy",
-    "value_eur": 400,
-    "deadline": "2026-12-23",
-    "draw_date": "bis 10.01.2027",
-    "sponsor": "BIG direkt gesund (Betriebskrankenkasse)",
-    "description": "Kostenlos bei BIGbalance Health anmelden und 1× Smartwatch (12. Generation) sowie 10× BLACKROLL Online-Präventionskurs 'Nacken' inkl. Zubehör gewinnen. Teilnahme vom 15.11.–23.12.2026, keine Versicherungspflicht.",
-    "url": "https://bigbalance.health/gewinnspiel-november-2026",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "AIDA Monatsgewinnspiel Dezember 2026: AIDA Kreuzfahrtgutschein gewinnen",
@@ -272,7 +203,8 @@
     "sponsor": "AIDA Cruises",
     "description": "Monatlich einen AIDA Kreuzfahrtgutschein gewinnen. Newsletter abonnieren und Gewinnspielfrage beantworten – kostenlose Teilnahme, kein Kauf erforderlich. Dezember-Gewinnspiel ab 01.12.2026.",
     "url": "https://aida.de/buchung/aktionen/gewinnspiele/monatsgewinnspiel",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "selbst.de Großer Adventskalender 2026: 28 Preise im Gesamtwert von 7.000 € gewinnen",
@@ -283,7 +215,8 @@
     "sponsor": "BAUER XCEL MEDIA DEUTSCHLAND KG (selbst.de)",
     "description": "Täglich ab dem 1. Dezember ein Türchen öffnen und 28 Preise im Gesamtwert von über 7.000 € gewinnen – Werkzeug, Heimwerkerbedarf, Einrichtung. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
     "url": "https://www.selbst.de/adventskalender",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "Klettern-Magazin Adventskalender 2026: Täglich Kletterausrüstung gewinnen",
@@ -294,7 +227,8 @@
     "sponsor": "Klettern-Magazin (Motor Presse Stuttgart GmbH & Co. KG)",
     "description": "Ab 1. Dezember täglich ein Türchen öffnen, Gewinnfrage beantworten und Kletterausrüstung gewinnen – 24 Preise im Gesamtwert von knapp 4.000 €. Kostenlose Teilnahme per Online-Formular, kein Kauf erforderlich.",
     "url": "https://www.outdoor-magazin.com/klettern-adventskalender/",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "inside-digital Online Adventskalender 2026: Täglich Tech-Preise gewinnen",
@@ -305,7 +239,8 @@
     "sponsor": "inside digital GmbH (Motor Presse Stuttgart)",
     "description": "Täglich ab 1. Dezember ein Türchen öffnen und Tech-Preise gewinnen. Am 27. Dezember gibt es zusätzlich einen Treue-Preis für alle Teilnehmer. Kostenlose Teilnahme per E-Mail-Anmeldung, jederzeit wieder abbestellbar.",
     "url": "https://www.inside-digital.de/adventskalender",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "hessnatur Adventskalender 2026: Täglich Kleidung & Bio-Hotel-Gutscheine gewinnen",
@@ -327,18 +262,8 @@
     "sponsor": "Handwerksblatt (Holtzbrink Business Media GmbH)",
     "description": "Täglich ab 1. Dezember ein Türchen öffnen und 24 Überraschungsgewinne für Handwerker und Heimwerker gewinnen. Kostenlose Teilnahme, optionaler Newsletter.",
     "url": "https://www.handwerksblatt.de/panorama/gesellschaft/handwerksblatt-online-adventskalender-2026",
-    "is_real": 1
-  },
-  {
-    "title": "Bergzeit Glückspilz: 2× La Sportiva Lumina 200 Daunenjacke gewinnen",
-    "cat": "sport",
-    "value_eur": 1000,
-    "deadline": "2026-12-14",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "Bergzeit GmbH",
-    "description": "Formular ausfüllen und 1 von 2 La Sportiva Lumina 200 Daunenjacken (Wert je ~500 €) gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.bergzeit.de/magazin/la-sportiva-lumina-jacke-bergzeit-glueckspilz/",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "CosmosDirekt Adventskalender 2026: Täglich Preise inkl. Reisegutschein gewinnen",
@@ -349,7 +274,8 @@
     "sponsor": "CosmosDirekt AG (Generali)",
     "description": "Täglich ab 1. Dezember ein Türchen öffnen und 24 Preise gewinnen – u.a. ein Reisegutschein. Kostenlose Teilnahme per E-Mail-Einwilligung, kein Versicherungsabschluss erforderlich.",
     "url": "https://www.cosmosdirekt.de/adventskalender/",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "teltarif.de Adventskalender 2026: Über 90 Technik-Tagespreise + 2 Hauptgewinne",
@@ -360,7 +286,8 @@
     "sponsor": "teltarif.de (Nacamar GmbH)",
     "description": "Täglich ab 1. Dezember Gewinnspielfrage beantworten und Technik-Tagespreise gewinnen – über 90 Preise. Newsletter-Abo für teltarif.de genügt. Hauptgewinn u.a. Sonos Entertainment Set. Kein Kauf erforderlich.",
     "url": "https://www.teltarif.de/adventskalender/",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "Qatar Airways: Flüge + 5 Nächte Malediven für 2 Personen gewinnen",
@@ -371,7 +298,8 @@
     "sponsor": "Qatar Airways",
     "description": "Qatar Airways Newsletter abonnieren und Hin- und Rückflüge plus 5 Nächte Malediven für 2 Personen gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich – nur für neue Newsletter-Abonnenten.",
     "url": "https://www.qatarairways.com/de-de/offers/subscribe-and-win-somaldives.html",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "Auto Zeitung Adventskalender 2026: Täglich Preise von Disney, Tchibo & Teufel gewinnen",
@@ -382,7 +310,8 @@
     "sponsor": "Auto Zeitung (Verlagsgruppe Milchstraße)",
     "description": "Täglich ab 1. Dezember ein Türchen öffnen und exklusive Preise von Disney, Tchibo und Teufel gewinnen. E-Mail-Adresse eintragen – kostenlose Teilnahme, kein Kauf erforderlich.",
     "url": "https://www.autozeitung.de/der-grosse-autozeitung-adventskalender-2026-301245.html",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "TV Movie Adventskalender 2026: 24 Türchen, bis zu einmal pro Stunde teilnehmen",
@@ -393,7 +322,8 @@
     "sponsor": "TV Movie (Bauer Media Group)",
     "description": "Täglich ab 1. Dezember ein Türchen öffnen und bis zu einmal pro Stunde teilnehmen. Jedes Türchen bleibt 6 Wochen offen. Kostenlose Teilnahme per E-Mail, kein Kauf erforderlich.",
     "url": "https://www.tvmovie.de/der-grosse-tv-movie-adventskalender-2026-162893",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "ALTERNATE XXL Adventskalender 2026: Täglich Gaming- & Hardware-Preise gewinnen",
@@ -418,17 +348,6 @@
     "is_real": 1
   },
   {
-    "title": "promobil/CARAVANING Leserwahl 2027: Caravan Dethleffs C'Joy 420 QSH gewinnen",
-    "cat": "reise",
-    "value_eur": 21000,
-    "deadline": "2027-01-31",
-    "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "promobil / CARAVANING (Motor Presse Stuttgart)",
-    "description": "Lieblingsreisemobil und -caravan für 2027 wählen und einen Caravan Dethleffs C'Joy 420 QSH (Wert ~21.280 €) gewinnen. Kostenlose Teilnahme per Online-Leserwahl, kein Kauf erforderlich.",
-    "url": "https://www.promobil.de/fahrzeuge/reisemobile-und-caravans-des-jahres-2027-mitmachen-und-tolle-preise-gewinnen/",
-    "is_real": 1
-  },
-  {
     "title": "Merian Adventsgewinnspiel 2026: Aldiana-Urlaub, Tchibo Esperto & Schuhe gewinnen",
     "cat": "reise",
     "value_eur": 2500,
@@ -437,18 +356,8 @@
     "sponsor": "Merian (Bauer Media Group)",
     "description": "Drei exklusive Preise: 1 Woche Aldiana Club Resort für 2 Personen (ca. 2.500 €), Tchibo Esperto mini Kaffeemaschine & Floris van Bommel Schuhe. Kostenlose Teilnahme, kein Kauf erforderlich.",
     "url": "https://www.merian.de/gewinnspiel/advents-gewinnspiel-2026",
-    "is_real": 1
-  },
-  {
-    "title": "Hardwareluxx XXL Adventskalender 2026: Täglich Tech-Preise bis Januar gewinnen",
-    "cat": "handy",
-    "value_eur": null,
-    "deadline": "2027-01-05",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "Hardwareluxx Media GmbH",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und Tech-Preise gewinnen – 35 Türchen bis zum 5. Januar 2027. Kostenlose Teilnahme im Hardwareluxx-Forum, kein Kauf erforderlich.",
-    "url": "https://www.hardwareluxx.de/community/threads/der-hardwareluxx-adventskalender.925506/",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "Calumet Weihnachtsgewinnspiel 2026: Foto-Equipment-Gutscheine gewinnen",
@@ -459,7 +368,8 @@
     "sponsor": "Calumet Photographic GmbH",
     "description": "Calumet-Newsletter abonnieren und Fotoequipment-Gutscheine (je 250 €) für Eigenmarken (Mathorn, GlareOne, Calumet) sowie Mietequipment-Gutscheine gewinnen. Kostenlose Teilnahme.",
     "url": "https://www.calumet.de/wettbewerbe/weihnachtsgewinnspiel",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "newsletter"
   },
   {
     "title": "lecker.de × Henkell: 2 festliche Sektpakete + 125 € Kartenliebe-Gutschein gewinnen",
@@ -470,7 +380,8 @@
     "sponsor": "Henkell Freixenet / Heinrich Bauer Verlag KG",
     "description": "2× festliche Sektpakete (Henkell Trocken, Blanc de Blancs, 0,0 % alkoholfrei) sowie einen Kartenliebe-Gutschein (125 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
     "url": "https://www.lecker.de/gewinnspiele/festliche-sektpakete-mit-henkell-zu-gewinnen",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
     "title": "lecker.de Disney-Weihnachtspaket 2026: LEGO, Mattel & Star Wars Paket (354 €) gewinnen",
@@ -481,61 +392,43 @@
     "sponsor": "Disney / Heinrich Bauer Verlag KG",
     "description": "Disney-Weihnachtspaket mit LEGO Disney Princess, Mattel, Hasbro, Marvel und Star Wars Produkten (Wert 354 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
     "url": "https://www.lecker.de/gewinnspiele/freude-schenken-die-bleibt",
-    "is_real": 1
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
-    "title": "AUTO BILD Imagestudie 2026/27: CUPRA Raval oder smart #2 gewinnen",
-    "cat": "auto",
-    "value_eur": 70000,
-    "deadline": "2027-02-28",
+    "title": "lecker.de × Medisana: 4× Wärme-Wohlfühlpaket (Fußwärmer + Heizkissen) gewinnen",
+    "cat": "haus",
+    "value_eur": 65,
+    "deadline": "2027-01-14",
     "draw_date": "nach Teilnahmeschluss",
-    "sponsor": "AUTO BILD (Axel Springer SE)",
-    "description": "An der AUTO BILD Imagestudie 2026/27 abstimmen und CUPRA Raval (45.250 €) oder smart #2 gewinnen. Kostenlose Online-Abstimmung zu 55 Automarken, kein Kauf erforderlich.",
-    "url": "https://www.autobild.de/artikel/die-besten-marken-in-allen-klassen-2026-27-28881131.html",
-    "is_real": 1
+    "sponsor": "medisana GmbH / Heinrich Bauer Verlag KG",
+    "description": "4× Medisana Wärme-Wohlfühlpaket mit FW 120 Fußwärmer und HP-Heizkissen (je ~65 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
+    "url": "https://www.lecker.de/gewinnspiele/4x-medisana-warme-wohlfuhlpaket-gewinnen",
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
-    "title": "HolidayCheck Adventskalender 2026: 27 Traumreisen gewinnen",
-    "cat": "reise",
-    "value_eur": null,
-    "deadline": "2026-12-26",
-    "draw_date": "05.01.2027",
-    "sponsor": "HolidayCheck AG",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und eine von 27 Traumreisen gewinnen. Kostenlose Teilnahme mit HolidayCheck-Konto, kein Kauf erforderlich. Verpasste Türchen nachhol bar bis 26.12.",
-    "url": "https://www.holidaycheck.de/adventskalender",
-    "is_real": 1
+    "title": "lecker.de × PICK: 4× Salami Genuss-Set (Opinel, Schneidebrett, Salami-Sortiment) gewinnen",
+    "cat": "lebensmittel",
+    "value_eur": 83,
+    "deadline": "2027-01-15",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "PICK Szeged / Heinrich Bauer Verlag KG",
+    "description": "4× PICK Genuss-Set mit Opinel Messer-Set, PICK Schneidebrett und PICK Salami-Auswahl (je 83 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
+    "url": "https://www.lecker.de/gewinnspiele/mit-pick-genussvolle-adventsmomente-gewinnen",
+    "is_real": 1,
+    "entry_type": "formular"
   },
   {
-    "title": "Aral Adventskalender 2026: Täglich Preise – PS5, SuperCard & Nürburgring-Erlebnis",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "Aral SE (BP)",
-    "description": "Täglich ab 1. Dezember Türchen öffnen, Frage beantworten und Preise wie PS5, 500 € Aral SuperCard, Segway oder Nürburgring-Rennwagen-Mitfahrt gewinnen. Kostenlose Teilnahme mit Mein Aral-Konto.",
-    "url": "https://mein.aral.de/adventskalender",
-    "is_real": 1
-  },
-  {
-    "title": "GewinnArena Adventskalender 2026: Täglich neue Preise gewinnen",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "GewinnArena (Seven.One Entertainment Group)",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und exklusive Tagespreise gewinnen – 24 Türchen, keine Nachholmöglichkeit. Kostenlose Teilnahme mit GewinnArena-Konto, 18+.",
-    "url": "https://www.gewinnarena.de/adventskalender",
-    "is_real": 1
-  },
-  {
-    "title": "Bundesliga Adventskalender 2026: Trikots & Tickets gewinnen",
-    "cat": "sport",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "DFL Deutsche Fußball Liga GmbH",
-    "description": "Täglich ab 1. Dezember Bundesliga-Trivia-Frage in der App beantworten und Bundesliga-Trikots, Tickets und weitere Preise gewinnen. Kostenlose Teilnahme mit Bundesliga-Konto, 14+ (Tickets: 18+).",
-    "url": "https://www.bundesliga.com/de/bundesliga/news/participation-offer-advent-calender-2026-sweepstake-40119",
-    "is_real": 1
+    "title": "lecker.de × Febreze: 5× Winterduft-Wohlfühlpaket für zuhause gewinnen",
+    "cat": "haus",
+    "value_eur": 50,
+    "deadline": "2027-01-18",
+    "draw_date": "nach Teilnahmeschluss",
+    "sponsor": "Procter & Gamble (Febreze) / Heinrich Bauer Verlag KG",
+    "description": "5× Febreze Winterpaket mit Duftstecker Vanille, Bad-Lufterfrischer Winterfrische, Lufterfrischer Apfel & Zimt und Textilerfrischer (je ~50 €) gewinnen. Kostenlose Teilnahme per Formular, kein Kauf erforderlich.",
+    "url": "https://www.lecker.de/gewinnspiele/weihnachtsstimmung-liegt-in-der-luft",
+    "is_real": 1,
+    "entry_type": "formular"
   }
 ]
