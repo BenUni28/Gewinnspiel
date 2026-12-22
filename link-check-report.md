@@ -1,16 +1,23 @@
-# Link-Check-Bericht 2026-12-19
+# Link-Check-Bericht – 2026-12-22
 
-**Netzwerk geblockt:** WebFetch/curl konnten die Zielhosts nicht erreichen (DNS/Proxy-Sperre, z. B. lidl.de, lecker.de, merian.de). Eine Inhaltsprüfung der URLs war daher nicht möglich.
+## Zusammenfassung
+- Neu: 0 · Entfernt: 0 · Gesamt: 37 aktive Einträge (Queue unverändert)
+
+## Einschränkung
+Alle Hosts der Queue-URLs (und die Recherchequellen) sind in der Netzwerkumgebung dieses Laufs gesperrt (DNS-Fehler / Proxy 403). WebFetch war nicht möglich, die Inhaltsprüfung der URLs konnte nicht durchgeführt werden.
 
 ## Neu hinzugefügt
-Keine – nicht verifizierbar, nicht aufgenommen (Regel: neuer Eintrag nur mit verifiziertem Preis + Datum). Websuche lieferte nur den bereits vorhandenen medisana-Eintrag.
+Keine – nicht verifizierbar, nicht aufgenommen (kein Abruf möglich; WebSearch-Snippets lieferten keinen neuen, belegten Eintrag mit Preis und Datum, der die Einfachheit erfüllt).
 
 ## Prüfergebnis
-- Alle 37 Einträge: ⚠️ nicht verifizierbar (Netzwerk) – unverändert behalten; Deadlines alle in der Zukunft (frühestens 24.12.2026), kein Eintrag abgelaufen.
-- Einträge ohne `entry_type` bleiben unverändert (Teilnahme unklar).
+- Deadline-Prüfung (lokal): kein Eintrag abgelaufen (früheste Deadline 24.12.2026).
+- URL-Inhaltsprüfung: ⚠️ nicht möglich – alle 37 Einträge bleiben unverändert (nie auf Verdacht entfernen).
+- Per Websuche bestätigt: lecker.de Disney-Weihnachtspaket (bis 16.01.2027), Calumet Weihnachtsgewinnspiel (bis 27.12.2026).
+- Einträge ohne `entry_type` (⚠️ Teilnahme unklar, behalten): schuhe.de, Mannheimer Morgen, Mein Grundeinkommen, t-online, t3n, outdoor magazin, ALDIventskalender, auto motor und sport, connect.de, hessnatur, ALTERNATE, netzwelt × MediaMarkt.
+- Hinweis: netzwelt-URL enthält „adventskalender-2023" – beim nächsten Lauf mit Netzzugang prüfen.
 
 ## Entfernt
 Keine.
 
 ## Hinweis
-Kein ntfy-Versand (Topic nicht konfiguriert). Gesamt: 37 aktive Einträge. Hinweis: 20+ Adventskalender enden am 24.12. und sollten danach entfernt werden.
+Fast alle Adventskalender enden am 24.–27.12.2026 und sind beim nächsten Lauf (ca. 25.12.) zu entfernen.
