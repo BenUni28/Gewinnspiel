@@ -69,85 +69,6 @@
     "entry_type": "newsletter"
   },
   {
-    "title": "t-online Online-Adventskalender 2026: Täglich Preise gewinnen",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "t-online (Telekom Deutschland GmbH)",
-    "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und Preise gewinnen. Hauptgewinn: Traumreise auf die Malediven. Kostenlose Teilnahme auf t-online.de, kein Kauf oder Telekom-Vertrag erforderlich.",
-    "url": "https://www.t-online.de/adventskalender/",
-    "is_real": 1
-  },
-  {
-    "title": "t3n Adventskalender 2026: Täglich Tech-Preise und Gadgets gewinnen",
-    "cat": "handy",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "t3n Digital Pioneers (Yeebase media GmbH)",
-    "description": "Täglich ab dem 1. Dezember ein Türchen öffnen und Tech-Preise, Gadgets und Software gewinnen. Kostenlose Teilnahme auf t3n.de, kein Abonnement erforderlich.",
-    "url": "https://t3n.de/adventskalender/",
-    "is_real": 1
-  },
-  {
-    "title": "outdoor magazin Adventskalender 2026: Täglich Outdoor-Ausrüstung gewinnen",
-    "cat": "sport",
-    "value_eur": 4500,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "outdoor magazin (Motor Presse Stuttgart)",
-    "description": "Ab 1. Dezember täglich ein Türchen öffnen und Outdoor-Ausrüstung im Gesamtwert von ca. 4.500 € gewinnen – Rucksäcke, Kleidung, Lichter, Ferngläser. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.outdoor-magazin.com/adventskalender",
-    "is_real": 1
-  },
-  {
-    "title": "ALDIventskalender 2026 (ALDI Nord): Täglich Sofortgewinne im Adventskalender",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "ALDI Nord",
-    "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und an der kostenlosen Tagesverlosung teilnehmen – Sofortgewinne wie z. B. 30 € ALDI-Reisen-Gutschein. Teilnahme ohne Kaufzwang, 18+, über Webseite oder App.",
-    "url": "https://www.aldiventskalender.de/nord",
-    "is_real": 1
-  },
-  {
-    "title": "urlaubsguru Adventskalender 2026: Täglich eine Reise für 2 gewinnen",
-    "cat": "reise",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "urlaubsguru (HolidayPirates GmbH)",
-    "description": "Ab dem 1. Dezember täglich ein Türchen öffnen und eine Reise für 2 Personen gewinnen. Kostenlose Teilnahme per E-Mail-Anmeldung, kein Kauf erforderlich. Jedes Türchen gilt nur am jeweiligen Tag.",
-    "url": "https://www.urlaubsguru.de/adventskalender",
-    "is_real": 1,
-    "entry_type": "newsletter"
-  },
-  {
-    "title": "AIDA Online-Adventskalender 2026: Täglich AIDA-Gutscheine gewinnen",
-    "cat": "reise",
-    "value_eur": 3000,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "AIDA Cruises",
-    "description": "Täglich ab dem 1. Dezember ein Türchen öffnen und AIDA-Gutscheine im Wert von bis zu 3.000 € gewinnen. Kostenlose Teilnahme per Newsletter-Anmeldung, kein Kauf erforderlich.",
-    "url": "https://www.aida.de/adventskalender",
-    "is_real": 1,
-    "entry_type": "newsletter"
-  },
-  {
-    "title": "auto motor und sport Adventskalender 2026: Täglich Auto-Preise gewinnen",
-    "cat": "auto",
-    "value_eur": 10000,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "auto motor und sport (Motor Presse Stuttgart)",
-    "description": "Täglich ab dem 1. Dezember ein Türchen öffnen und Auto-Preise und Gadgets im Gesamtwert von über 10.000 € gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.auto-motor-und-sport.de/adventskalender-teaser/",
-    "is_real": 1
-  },
-  {
     "title": "Lidl Weihnachtsgewinnspiel 2026: BMW X3 20 xDrive (50.000 €) gewinnen",
     "cat": "auto",
     "value_eur": 50000,
@@ -168,29 +89,6 @@
     "sponsor": "nextpit / inside digital (Motor Presse Stuttgart)",
     "description": "Ab 1. Dezember täglich ein Türchen öffnen und Tech-Preise gewinnen – Smartphones, Tablets, Gadgets. Kostenlose Newsletter-Anmeldung genügt zur Teilnahme. Gesamtwert der Preise über 14.000 €.",
     "url": "https://www.nextpit.de/adventskalender",
-    "is_real": 1,
-    "entry_type": "newsletter"
-  },
-  {
-    "title": "connect.de Online Adventskalender 2026: Täglich Tech-Preise + 10-tägige TUI Kreuzfahrt",
-    "cat": "reise",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026, Hauptpreis nach Aktionsende",
-    "sponsor": "connect.de / TUI Cruises (Motor Presse Stuttgart)",
-    "description": "Ab 1. Dezember täglich ein Türchen öffnen und Tech-Tagespreise von Nintendo, Razer, Segway u.v.m. gewinnen. Hauptgewinn: 10-tägige Kreuzfahrt für 2 Personen auf der TUI Mein Schiff Flow. Kostenlose Teilnahme.",
-    "url": "https://spiele.connect.de/adventskalender/",
-    "is_real": 1
-  },
-  {
-    "title": "REWE Newsletter Adventskalender 2026: Täglich Preise + Hauptgewinn am 24.12. gewinnen",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "REWE Group",
-    "description": "REWE-Newsletter abonnieren und täglich ab 1. Dezember ein Türchen öffnen. Hinter jedem Türchen ein Tagespreis, hinter dem letzten Türchen am 24. Dezember ein besonderer Hauptgewinn. Kostenlose Teilnahme.",
-    "url": "https://www.rewe.de/aktionen/gewinnspiele/nl-adventskalender",
     "is_real": 1,
     "entry_type": "newsletter"
   },
@@ -219,18 +117,6 @@
     "entry_type": "formular"
   },
   {
-    "title": "Klettern-Magazin Adventskalender 2026: Täglich Kletterausrüstung gewinnen",
-    "cat": "sport",
-    "value_eur": 4000,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "Klettern-Magazin (Motor Presse Stuttgart GmbH & Co. KG)",
-    "description": "Ab 1. Dezember täglich ein Türchen öffnen, Gewinnfrage beantworten und Kletterausrüstung gewinnen – 24 Preise im Gesamtwert von knapp 4.000 €. Kostenlose Teilnahme per Online-Formular, kein Kauf erforderlich.",
-    "url": "https://www.outdoor-magazin.com/klettern-adventskalender/",
-    "is_real": 1,
-    "entry_type": "formular"
-  },
-  {
     "title": "inside-digital Online Adventskalender 2026: Täglich Tech-Preise gewinnen",
     "cat": "handy",
     "value_eur": null,
@@ -239,53 +125,6 @@
     "sponsor": "inside digital GmbH (Motor Presse Stuttgart)",
     "description": "Täglich ab 1. Dezember ein Türchen öffnen und Tech-Preise gewinnen. Am 27. Dezember gibt es zusätzlich einen Treue-Preis für alle Teilnehmer. Kostenlose Teilnahme per E-Mail-Anmeldung, jederzeit wieder abbestellbar.",
     "url": "https://www.inside-digital.de/adventskalender",
-    "is_real": 1,
-    "entry_type": "newsletter"
-  },
-  {
-    "title": "hessnatur Adventskalender 2026: Täglich Kleidung & Bio-Hotel-Gutscheine gewinnen",
-    "cat": "mode",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "hessnatur Textil GmbH",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und nachhaltige Kleidung, Heimtextilien und Gutscheine für Bio-Hotels gewinnen. Kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://adventskalender.hessnatur.com",
-    "is_real": 1
-  },
-  {
-    "title": "Handwerksblatt Online-Adventskalender 2026: 24 Türchen mit Überraschungsgewinnen",
-    "cat": "haus",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "Handwerksblatt (Holtzbrink Business Media GmbH)",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und 24 Überraschungsgewinne für Handwerker und Heimwerker gewinnen. Kostenlose Teilnahme, optionaler Newsletter.",
-    "url": "https://www.handwerksblatt.de/panorama/gesellschaft/handwerksblatt-online-adventskalender-2026",
-    "is_real": 1,
-    "entry_type": "formular"
-  },
-  {
-    "title": "CosmosDirekt Adventskalender 2026: Täglich Preise inkl. Reisegutschein gewinnen",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "CosmosDirekt AG (Generali)",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und 24 Preise gewinnen – u.a. ein Reisegutschein. Kostenlose Teilnahme per E-Mail-Einwilligung, kein Versicherungsabschluss erforderlich.",
-    "url": "https://www.cosmosdirekt.de/adventskalender/",
-    "is_real": 1,
-    "entry_type": "newsletter"
-  },
-  {
-    "title": "teltarif.de Adventskalender 2026: Über 90 Technik-Tagespreise + 2 Hauptgewinne",
-    "cat": "handy",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026, Hauptpreise am 29.12.2026",
-    "sponsor": "teltarif.de (Nacamar GmbH)",
-    "description": "Täglich ab 1. Dezember Gewinnspielfrage beantworten und Technik-Tagespreise gewinnen – über 90 Preise. Newsletter-Abo für teltarif.de genügt. Hauptgewinn u.a. Sonos Entertainment Set. Kein Kauf erforderlich.",
-    "url": "https://www.teltarif.de/adventskalender/",
     "is_real": 1,
     "entry_type": "newsletter"
   },
@@ -302,18 +141,6 @@
     "entry_type": "newsletter"
   },
   {
-    "title": "Auto Zeitung Adventskalender 2026: Täglich Preise von Disney, Tchibo & Teufel gewinnen",
-    "cat": "gutschein",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "Auto Zeitung (Verlagsgruppe Milchstraße)",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und exklusive Preise von Disney, Tchibo und Teufel gewinnen. E-Mail-Adresse eintragen – kostenlose Teilnahme, kein Kauf erforderlich.",
-    "url": "https://www.autozeitung.de/der-grosse-autozeitung-adventskalender-2026-301245.html",
-    "is_real": 1,
-    "entry_type": "newsletter"
-  },
-  {
     "title": "TV Movie Adventskalender 2026: 24 Türchen, bis zu einmal pro Stunde teilnehmen",
     "cat": "gutschein",
     "value_eur": null,
@@ -324,17 +151,6 @@
     "url": "https://www.tvmovie.de/der-grosse-tv-movie-adventskalender-2026-162893",
     "is_real": 1,
     "entry_type": "newsletter"
-  },
-  {
-    "title": "ALTERNATE XXL Adventskalender 2026: Täglich Gaming- & Hardware-Preise gewinnen",
-    "cat": "handy",
-    "value_eur": null,
-    "deadline": "2026-12-24",
-    "draw_date": "täglich ab 01.12.2026",
-    "sponsor": "ALTERNATE Computer GmbH & Co. KG",
-    "description": "Täglich ab 1. Dezember ein Türchen öffnen und Gaming- und Hardware-Preise sowie Spielwaren gewinnen. Kostenlose Teilnahme direkt auf alternate.de, kein Kauf erforderlich.",
-    "url": "https://www.alternate.de/adventskalender",
-    "is_real": 1
   },
   {
     "title": "netzwelt × MediaMarkt Adventskalender 2026: Lose sammeln, Tech-Preise gewinnen",
